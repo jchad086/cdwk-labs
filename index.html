@@ -2,1182 +2,1114 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CDWK Labs — AI & Automation Consulting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDWK Labs · We make complex work flow</title>
+<meta name="description" content="We untangle the processes that slow organizations down and rebuild them as products and agent workflows. Boutique consultancy in Toronto for government, regulated enterprise and growing businesses.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="canonical" href="https://cdwk.ca/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0f12'/%3E%3Cpath transform='translate(6 22) scale(.81)' d='M1 19H15.4C26.6 19 33 15.4 33 8.2A8 8 0 1 0 17 8.2C17 15.4 23.4 19 34.6 19H63' fill='none' stroke='%23e0322b' stroke-width='5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cdwk.ca/">
+<meta property="og:title" content="CDWK Labs · We make complex work flow">
+<meta property="og:description" content="We untangle the processes that slow organizations down and rebuild them as products and agent workflows. Boutique consultancy in Toronto for government, regulated enterprise and growing businesses.">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
 <style>
+  /* ---------- Tokens. Ink, paper, and one red in two values: on ink, and on paper and the field ---------- */
   :root {
-    --black: #0a0a0a;
-    --white: #fafaf8;
-    --gray-100: #f2f1ee;
-    --gray-200: #e4e3de;
-    --gray-400: #b0afa8;
-    --gray-600: #6e6d68;
-    --gray-800: #2e2d2a;
-    --accent: #1a1a1a;
-    --ink: #0a0a0a;
-    --muted: #6e6d68;
-    --border: rgba(10,10,10,0.1);
-    --border-strong: rgba(10,10,10,0.2);
-    --serif: 'DM Serif Display', Georgia, serif;
-    --sans: 'DM Sans', system-ui, sans-serif;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+    --ink: #0e0f12;
+    --paper: #ece9e2;
+    --red-ink: #e0322b;
+    --red: #c8191f;
+    --bg: var(--ink);
+    --fg: #ece9e2;
+    --fg-2: rgba(236, 233, 226, 0.74);
+    --rule: rgba(236, 233, 226, 0.22);
+    --accent: var(--red-ink);
+    --sans: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;     /* display and interface */
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;              /* reading */
+    --pad: clamp(20px, 4.444vw, 76px);
+    --gut: clamp(12px, 1.667vw, 28px);
+    --nav: 64px;
+    --run: 2400px;
+    /* the scale: hero, stage, display, title, lede, body, small. Nothing else */
+    --t-hero: clamp(3rem, 10.42vw, 11rem);
+    --t-stage: clamp(2.2rem, 4.17vw, 4.4rem);
+    --t-disp: clamp(1.9rem, 3.06vw, 3.2rem);
+    --t-title: clamp(1.35rem, 1.95vw, 2rem);
+    --t-lede: clamp(1.15rem, 1.53vw, 1.5rem);
+    --t-body: 17.5px;
+    --t-sm: 14.5px;
   }
+  .paper, html.is-paper .nav { --bg: var(--paper); --fg: #121316; --fg-2: rgba(18, 19, 22, 0.74); --rule: rgba(18, 19, 22, 0.24); --accent: var(--red); }
+  .signal, html.is-signal .nav { --bg: var(--red); --fg: #ece9e2; --fg-2: #ece9e2; --rule: rgba(236, 233, 226, 0.6); --accent: #ece9e2; }
+  .paper, .signal { color: var(--fg); background: var(--bg); }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--sans);
-    background: var(--white);
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* Custom cursor */
-  .cursor {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    background: var(--ink);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s;
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 32px;
-    height: 32px;
-    border: 1px solid rgba(10,10,10,0.3);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.15s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), border-color 0.3s;
-  }
-  .cursor.hover { width: 12px; height: 12px; }
-  .cursor-ring.hover { width: 48px; height: 48px; border-color: rgba(10,10,10,0.15); }
-
-  /* Nav */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.25rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(250,250,248,0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-color: var(--border); }
-
-  .logo {
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .logo span { font-weight: 300; letter-spacing: 0.04em; color: var(--muted); }
-
-  .nav-links { display: flex; gap: 2rem; align-items: center; }
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.01em;
-    transition: color 0.2s;
-    position: relative;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; left: 0; right: 0;
-    height: 1px;
-    background: var(--ink);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s var(--ease-out);
-  }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a:hover::after { transform: scaleX(1); }
-
-  .nav-cta {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--white) !important;
-    background: var(--ink);
-    padding: 8px 18px;
-    border-radius: 2px;
-    text-decoration: none;
-    transition: opacity 0.2s !important;
-  }
-  .nav-cta:hover { opacity: 0.8 !important; }
-  .nav-cta::after { display: none !important; }
-
-  /* Sections */
-  section { padding: 7rem 3rem; }
-  .container { max-width: 1000px; margin: 0 auto; }
-
-  /* Hero */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 0 3rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background: var(--white);
-    z-index: 0;
-  }
-
-  /* Animated grid lines */
-  .grid-lines {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-  }
-  .grid-line {
-    position: absolute;
-    background: var(--border);
-    animation: gridFade 4s var(--ease-out) forwards;
-    opacity: 0;
-  }
-  .grid-line.v { width: 1px; top: 0; bottom: 0; }
-  .grid-line.h { height: 1px; left: 0; right: 0; }
-
-  @keyframes gridFade {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 1000px;
-    margin: 0 auto;
-    width: 100%;
-    padding-top: 6rem;
-  }
-
-  .hero-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 2rem;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: fadeUp 0.8s 0.2s var(--ease-out) forwards;
-  }
-
-  .hero h1 {
-    font-family: var(--serif);
-    font-size: clamp(3rem, 6vw, 5.5rem);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 2rem;
-    max-width: 820px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 1s 0.4s var(--ease-out) forwards;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--muted);
-  }
-
-  .hero-sub {
-    font-size: 17px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.75;
-    max-width: 520px;
-    margin-bottom: 3rem;
-    opacity: 0;
-    transform: translateY(16px);
-    animation: fadeUp 0.9s 0.6s var(--ease-out) forwards;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: fadeUp 0.8s 0.8s var(--ease-out) forwards;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 28px;
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    border: none;
-    border-radius: 2px;
-    cursor: none;
-    text-decoration: none;
-    transition: transform 0.2s var(--ease-out), opacity 0.2s, background 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(255,255,255,0.1);
-    transform: translateX(-101%);
-    transition: transform 0.4s var(--ease-out);
-  }
-  .btn:hover::before { transform: translateX(0); }
-
-  .btn-dark {
-    background: var(--ink);
-    color: var(--white);
-  }
-  .btn-dark:hover { opacity: 0.85; }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--border-strong);
-  }
-  .btn-outline:hover { background: var(--gray-100); }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 1.2s var(--ease-out) forwards;
-  }
-  .scroll-line {
-    width: 32px;
-    height: 1px;
-    background: var(--gray-400);
-    position: relative;
-    overflow: hidden;
-  }
-  .scroll-line::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--ink);
-    animation: scanLine 2s 1.5s var(--ease-in-out) infinite;
-  }
-  @keyframes scanLine {
-    0% { transform: translateX(-100%); }
-    50% { transform: translateX(0); }
-    100% { transform: translateX(100%); }
-  }
-  .scroll-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-
-  /* Reveal animation */
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-  .reveal-delay-5 { transition-delay: 0.5s; }
-  .reveal-delay-6 { transition-delay: 0.6s; }
-
-  /* Section labels */
-  .section-label {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 2.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    max-width: 48px;
-    height: 1px;
-    background: var(--gray-400);
-  }
-
-  /* Divider */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
-
-  /* Services */
-  #services { background: var(--white); }
-
-  .services-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: end;
-    margin-bottom: 4rem;
-  }
-  .services-header h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .services-header p {
-    font-size: 15px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.75;
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border: 1px solid var(--border);
-  }
-
-  .service-card {
-    padding: 2rem;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-    transition: background 0.3s;
-  }
-  .service-card:nth-child(3n) { border-right: none; }
-  .service-card:nth-child(n+4) { border-bottom: none; }
-
-  .service-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--gray-100);
-    transform: translateY(101%);
-    transition: transform 0.5s var(--ease-out);
-    z-index: 0;
-  }
-  .service-card:hover::before { transform: translateY(0); }
-
-  .service-card > * { position: relative; z-index: 1; }
-
-  .service-num {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--gray-400);
-    margin-bottom: 1.5rem;
-    font-weight: 500;
-  }
-  .service-card h3 {
-    font-size: 15px;
-    font-weight: 500;
-    margin-bottom: 0.75rem;
-    line-height: 1.3;
-  }
-  .service-card p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.65;
-    font-weight: 300;
-  }
-
-  /* Process */
-  #process { background: var(--gray-100); }
-
-  .process-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: end;
-    margin-bottom: 4rem;
-  }
-  .process-header h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .process-header p {
-    font-size: 15px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.75;
-  }
-
-  .process-steps { display: flex; flex-direction: column; }
-
-  .process-step {
-    display: grid;
-    grid-template-columns: 80px 1fr 1fr;
-    gap: 2rem;
-    padding: 2.5rem 0;
-    border-top: 1px solid var(--border-strong);
-    align-items: start;
-    position: relative;
-    cursor: none;
-  }
-  .process-step:last-child { border-bottom: 1px solid var(--border-strong); }
-
-  .step-num {
-    font-family: var(--serif);
-    font-size: 2.5rem;
-    font-weight: 400;
-    color: var(--gray-200);
-    line-height: 1;
-    transition: color 0.3s;
-  }
-  .process-step:hover .step-num { color: var(--gray-400); }
-
-  .step-title {
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    padding-top: 4px;
-  }
-  .step-desc {
-    font-size: 14px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.7;
-    padding-top: 4px;
-  }
-
-  /* Clients */
-  #clients { background: var(--ink); }
-  #clients .section-label { color: var(--gray-600); }
-  #clients .section-label::after { background: var(--gray-800); }
-
-  .clients-header h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--white);
-    margin-bottom: 3rem;
-  }
-  .clients-header h2 em { font-style: italic; color: var(--gray-400); }
-
-  .clients-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 4rem;
-  }
-  .client-tag {
-    padding: 10px 20px;
-    border: 1px solid var(--gray-800);
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--gray-400);
-    transition: border-color 0.3s, color 0.3s;
-  }
-  .client-tag:hover { border-color: var(--gray-600); color: var(--white); }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--gray-800);
-  }
-  .stat-item {
-    padding: 2.5rem 0 2.5rem;
-    border-right: 1px solid var(--gray-800);
-    padding-right: 2rem;
-    padding-left: 0;
-  }
-  .stat-item:first-child { padding-left: 0; }
-  .stat-item:last-child { border-right: none; padding-right: 0; }
-  .stat-num {
-    font-family: var(--serif);
-    font-size: 3rem;
-    font-weight: 400;
-    color: var(--white);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-  .stat-label {
-    font-size: 12px;
-    color: var(--gray-600);
-    font-weight: 300;
-    letter-spacing: 0.02em;
-    line-height: 1.4;
-  }
-
-  /* About */
-  #about { background: var(--white); }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 6rem;
-    align-items: start;
-  }
-
-  .about-left h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3vw, 2.75rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 2rem;
-  }
-  .about-left h2 em { font-style: italic; color: var(--muted); }
-
-  .clearance-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border: 1px solid var(--border-strong);
-    border-radius: 2px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 500;
-  }
-  .badge-dot {
-    width: 6px;
-    height: 6px;
-    background: #22c55e;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+  html { background: var(--ink); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: var(--nav); -webkit-text-size-adjust: 100%; }
+  body { position: relative; font-family: var(--serif); font-size: var(--t-body); line-height: 1.5; color: var(--fg); background: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: clip; font-optical-sizing: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  ::selection { background: var(--red); color: #ece9e2; }
+  ul, ol, dl { list-style: none; }
+  .nb { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  p, li, dd { text-wrap: pretty; }
+
+  .grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: var(--pad); }
+  .disp, h1, h2, h3, .ti { font-family: var(--sans); font-variant-ligatures: no-common-ligatures; font-kerning: normal; }
+  h2, .h2 { font-size: var(--t-disp); font-weight: 400; line-height: 1.05; letter-spacing: -0.016em; text-wrap: balance; }
+  h3, .ti { font-size: var(--t-title); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+  .kp { margin-left: 0.03em; }   /* pair kerning by hand at display sizes: ak, ke, rk */
+  .lede { font-size: var(--t-lede); line-height: 1.42; color: var(--fg-2); text-wrap: pretty; }
+  .lede b { font-weight: 500; color: var(--fg); }
+  /* interface: small, sans, never grey on the red field */
+  .ui { font-family: var(--sans); font-size: var(--t-sm); line-height: 1.4; font-weight: 450; letter-spacing: 0.004em; font-variant-numeric: tabular-nums; }
+
+  /* ---------- The drawing ---------- */
+  .draw { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; z-index: 0; }
+  .draw canvas { position: absolute; left: 0; display: block; }
+
+  /* ---------- Nav. Solid over the hero, so strands are cropped by its lower edge ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; height: var(--nav); z-index: 30; background: var(--bg); color: var(--fg); border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 15px; transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
+  html.in-hero .nav { border-bottom-color: transparent; }
+  .nav-in { height: 100%; align-items: center; z-index: auto; }
+  .mark { grid-column: 1 / span 3; justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); }
+  .mark svg { width: 46px; height: 18px; flex: none; overflow: visible; }
+  .mark path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .mark-t { font-size: 17px; line-height: 1; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
+  .nav nav { grid-column: 6 / -1; display: flex; align-items: center; justify-content: flex-end; gap: clamp(20px, 2.6vw, 40px); }
+  .nav nav a { text-decoration: none; color: var(--fg-2); padding-block: 6px; transition: color 0.2s; }
+  .nav nav a:hover, .nav nav a[aria-current] { color: var(--fg); }
+  .nav-links { display: contents; }
+  .menu { display: none; }
+  .nav nav a.nav-cta { margin-left: clamp(4px, 1vw, 12px); color: var(--fg); padding: 9px 14px; border: 1px solid var(--fg); transition: background-color 0.25s, color 0.25s; }
+  .nav nav a.nav-cta:hover, .nav nav a.nav-cta[aria-current] { background: var(--fg); color: var(--bg); }
+
+  /* ---------- Hero: the headline at the margin; the tangle runs off the top and right ---------- */
+  .hero { position: relative; height: 62.5vw; min-height: 560px; padding-top: 6.67vw; }
+  h1 { grid-column: 1 / span 9; font-size: var(--t-hero); font-weight: 300; line-height: 0.9; letter-spacing: -0.018em; margin-left: -0.04em; }
+  h1 .l { display: block; }
+  h1 .ln { font-style: normal; }
+  .kz { display: none; }
+  .deck { grid-column: 1 / span 5; margin-top: 6.2vw; max-width: 23em; }
+
+  /* ---------- Process: the comb. A paper band, then the stage pins for four passes ---------- */
+  .pr-top { padding-block: 72px 56px; }
+  .pr-deck { grid-column: 2 / span 6; color: var(--fg); }
+  .run { position: relative; height: calc(100vh + var(--run)); height: calc(100svh + var(--run)); }
+  .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .pcv { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; }
+  .pin-in { height: 100%; padding-top: calc(var(--nav) + 26px); padding-bottom: 30px; grid-template-rows: auto auto 1fr auto; }
+  .run-head { grid-column: 2 / span 6; grid-row: 1; color: var(--fg-2); }
+  .stepbar { grid-column: 2 / -2; grid-row: 2; display: grid; grid-template-columns: subgrid; margin-top: 10px; align-items: start; }
+  .stage { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+  .stage h3 { grid-column: 1 / span 6; font-size: var(--t-stage); font-weight: 300; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .stage h3 .n { color: var(--fg-2); font-variant-numeric: tabular-nums; margin-right: 0.35em; }
+  .stage p { grid-column: 7 / span 4; font-size: var(--t-lede); line-height: 1.42; padding-top: 0.55em; }
+  .js .stage:not(.on) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html:not(.js) .stage + .stage { margin-top: 28px; }
+  .field { grid-column: 1 / -1; grid-row: 3; min-height: 300px; }
+  .ex-note { grid-column: 2 / span 6; grid-row: 4; }
+  .ex-note .sw { display: inline-block; width: 28px; height: 2px; margin-right: 10px; vertical-align: 0.3em; background: var(--red); }
+  .ex-note .ill { color: var(--fg-2); }
+  .snags li { white-space: nowrap; }
+  .snags li.gone { color: var(--fg-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .js .snags li { position: absolute; z-index: 2; max-width: 11em; white-space: normal; line-height: 1.25; }
+  html:not(.js) .snags { grid-column: 2 / -2; }
+
+  /* ---------- Services: each row's rule is a strand that leaves the ribbon ---------- */
+  #services { padding-block: calc(var(--nav) + 28px) 64px; }
+  .sv-h { grid-column: 2 / span 5; align-self: baseline; }
+  .sv-l { grid-column: 7 / span 5; align-self: baseline; max-width: 26em; }
+  .svcs { grid-column: 2 / -2; display: grid; grid-template-columns: subgrid; margin-top: 30px; }
+  .sv-hd { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-bottom: 12px; color: var(--fg-2); }
+  .sv-hd span { grid-column: 9 / span 2; }
+  .svc { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding-block: 15px 19px; }
+  .svc .do, .svc .keep { line-height: 1.42; }
+  html:not(.js) .svc { border-top: 1px solid var(--rule); }
+  .svc .for { grid-column: 1 / span 2; padding-right: 12px; }
+  .svc h3 { grid-column: 3 / span 3; padding-right: 16px; }
+  .svc .do { grid-column: 6 / span 3; padding-right: 16px; color: var(--fg-2); }
+  .svc .keep { grid-column: 9 / span 2; }
+
+  /* ---------- Record: the second display moment ---------- */
+  #record { padding-block: calc(var(--nav) + 28px) 64px; }
+  .rc-h { grid-column: 2 / -2; color: var(--fg-2); }
+  .stmts { grid-column: 2 / -2; margin-top: 20px; padding-top: 24px; border-top: 2px solid var(--fg); }
+  .stmts li { font-family: var(--sans); font-size: var(--t-disp); font-weight: 300; line-height: 1.12; letter-spacing: -0.014em; text-wrap: balance; }
+  .stmts li + li { margin-top: 0.42em; }
+  .rd { display: inline-block; width: var(--w); height: 1.06em; margin-inline: 0.08em; vertical-align: -0.24em; background: currentColor; }
+  .rc-note { grid-column: 2 / -2; margin-top: 18px; color: var(--fg-2); }
+  .ledger { grid-column: 2 / -2; display: grid; grid-template-columns: subgrid; margin-top: 36px; border-bottom: 2px solid var(--fg); }
+  .lg { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding-block: 11px 13px; border-top: 1px solid var(--rule); }
+  .lg .k { grid-column: 1 / span 2; }
+  .lg p { grid-column: 3 / -1; max-width: 46em; }
+
+  /* ---------- About: the calm screen ---------- */
+  #about { padding-block: 120px 132px; }
+  .ab-h { grid-column: 2 / span 6; grid-row: 1; }
+  .ab-text { grid-column: 2 / span 5; grid-row: 2; margin-top: 32px; max-width: 26em; color: var(--fg); }
+  .ab-text p + p { margin-top: 0.8em; }
+  .disc { grid-column: 8 / span 4; grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-top: 6px; }
+  .disc div { padding-block: 16px 18px; border-top: 1px solid var(--rule); }
+  .disc div:last-child { border-bottom: 1px solid var(--rule); }
+  .disc dd { margin-top: 6px; color: var(--fg-2); }
+
+  /* ---------- Contact and the last row: one red field to the end of the page ---------- */
+  #contact { padding-top: 112px; }
+  .ct-h { grid-column: 2 / span 6; align-self: baseline; }
+  .ct-l { grid-column: 8 / span 4; align-self: baseline; color: var(--fg); }
+  .mail { grid-column: 2 / -2; justify-self: start; display: block; margin-top: 56px; margin-left: 0.06em; padding-bottom: 30px; font-family: var(--sans); font-weight: 300; font-size: 150px; line-height: 1; letter-spacing: -0.014em; font-variant-ligatures: no-common-ligatures; text-decoration: none; white-space: nowrap; }
+  .mail:hover { color: #fff; }
+  .nt { grid-column: 2 / span 4; justify-self: start; margin-top: 28px; padding: 6px 0; color: var(--fg); background: none; border: 0; border-radius: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
+  .nt:hover { text-decoration-thickness: 3px; }
+  html:not(.js) .nt { display: none; }
+  html:not(.js) .mail, .mail.ul { border-bottom: 2px solid currentColor; }
+  form { grid-column: 2 / -2; display: grid; grid-template-columns: subgrid; row-gap: 24px; margin-top: 28px; }
+  form[hidden] { display: none; }
+  .fld { grid-column: span 5; min-width: 0; }
+  .fld label { display: block; }
+  .fld input, .fld select, .fld textarea { display: block; width: 100%; height: 52px; font: 400 19px/1.3 var(--serif); color: var(--fg); background: transparent; border: 0; border-radius: 0; box-shadow: inset 0 -1px 0 var(--fg); padding: 0; outline: none; -webkit-appearance: none; appearance: none; transition: box-shadow 0.15s; }
+  .fld ::placeholder { color: var(--fg); font-style: italic; opacity: 1; }
+  .fld select:has(option[value=""]:checked) { color: var(--fg); font-style: italic; }
+  .fld select option { color: #121316; background: #fff; font-style: normal; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { box-shadow: inset 0 -4px 0 var(--fg); }
+  .fld textarea { resize: none; height: 112px; padding-top: 14px; }
+  .fld--msg { grid-column: 1 / -1; }
+  .sel { position: relative; }
+  .sel::after { content: ''; position: absolute; right: 3px; top: 18px; width: 8px; height: 8px; border-right: 1.5px solid var(--fg); border-bottom: 1.5px solid var(--fg); transform: rotate(45deg); pointer-events: none; }
+  .send { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .btn { display: inline-flex; align-items: center; font: 500 16px/1 var(--sans); padding: 16px 24px; background: var(--fg); color: var(--bg); border: 1px solid var(--fg); border-radius: 0; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+  .btn:hover { background: transparent; color: var(--fg); }
+  .note:empty { display: none; }
+  footer { padding-block: 120px 40px; }
+  .ft { align-items: baseline; }
+  .ft-mark { display: none; }
+  .ft-name { grid-column: 2 / span 4; font-family: var(--sans); font-size: var(--t-title); font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  .ft-meta { grid-column: 6 / -2; display: flex; justify-content: flex-end; gap: 32px; flex-wrap: wrap; }
+  .ft-meta a { text-decoration: none; }
+  .ft-meta a:hover { text-decoration: underline; }
+
+
+  html:not(.js) .run { height: auto; }
+  html:not(.js) .pin { position: static; height: auto; }
+
+  /* ---------- Under 1000px: one column, and the comb redrawn upright. The strands run down the screen, the way the page scrolls ---------- */
+  @media (max-width: 999px) {
+    :root { --nav: 56px; --t-body: 17px; --run: 1900px; }
+    .nav-in { display: flex; justify-content: space-between; gap: 12px; }
+    .nav nav { gap: 18px; }
+    .hero { height: auto; min-height: 0; padding-top: calc(var(--nav) + 36px); padding-bottom: 48px; }
+    h1 { grid-column: 1 / -1; font-size: clamp(2.9rem, min(13.5vw, 22vh), 7rem); }
+    .kz { display: block; grid-column: 1 / -1; height: clamp(240px, 62vh, 340px); height: clamp(240px, 62svh, 340px); }
+    .deck { grid-column: 1 / -1; margin-top: 8px; }
+    .pr-deck, .run-head, .stepbar, .stage h3, .stage p, .field, .ex-note, .snags, .sv-h, .sv-l, .svcs, .svc .for, .svc h3, .svc .do, .svc .keep, .rc-h, .stmts, .rc-note, .ledger, .lg .k, .lg p, .ab-h, .ab-text, .disc, .ct-h, .ct-l, .mail, .nt, form, .fld, .ft-name, .ft-meta { grid-column: 1 / -1; }
+    .pr-top { padding-block: 64px 24px; }
+    .ex-note { margin-top: 22px; max-width: 34em; }
+
+    /* the pinned scene. The stage is as tall as the screen ever gets; its contents fit the screen with the browser's bars showing */
+    .run { height: calc(100vh + var(--run)); height: calc(100lvh + var(--run)); }
+    .pin { height: 100vh; height: 100lvh; }
+    .pin-in { height: 100vh; height: 100svh; padding-top: calc(var(--nav) + 20px); padding-bottom: 14px; grid-template-rows: auto auto minmax(0, 1fr); }
+    .run-head { grid-row: 1; }
+    .stepbar { grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 6px; }
+    .stage { grid-area: 1 / 1; display: block; transition: opacity 0.25s; }
+    .js .stage:not(.on) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; opacity: 0; pointer-events: none; }
+    .stage h3 { font-size: clamp(1.5rem, 8vw, 2.4rem); }
+    .stage p { padding-top: 8px; font-size: var(--t-body); line-height: 1.45; }
+    .field { grid-row: 3; min-height: 0; margin-top: 14px; }
+    .js .snags li { font-size: 14px; line-height: 1.2; max-width: none; text-wrap: balance; }
+
+    /* a still of the same drawing: for reduced motion, and for screens too short to pin */
+    .still .run, .still .pin, .still .pin-in { height: auto; }
+    .still .pin { position: relative; }
+    .still .pin-in { grid-template-rows: none; padding-block: 24px 48px; }
+    .still .stepbar { display: block; }
+    .still .stage:not(.on) { opacity: 1; pointer-events: auto; }
+    .still .stage + .stage { margin-top: 24px; }
+    .still .field { height: 460px; margin-top: 28px; }
+
+    #services { padding-block: 150px 56px; }
+    .sv-l { margin-top: 16px; }
+    .sv-hd { display: none; }
+    .svc { border-top: 1px solid var(--rule); }
+    .svc h3 { padding-right: 0; margin-top: 4px; }
+    .svc .do, .svc .keep { margin-top: 8px; padding-right: 0; }
+    .svc .keep::before { content: 'You keep: '; }
+    .svc .keep .sr { display: none; }
+    .lg .k { margin-bottom: 4px; }
+    #record { padding-block: 56px; }
+    #about { padding-block: 104px 112px; }
+    .disc { grid-row: auto; margin-top: 36px; }
+    .ct-l { margin-top: 16px; }
+    .mail { font-size: clamp(2.3rem, 12vw, 6.5rem); margin-top: 32px; padding-bottom: 10px; }
+    .nt { margin-top: 18px; }
+    form { display: block; }
+    .fld, .send { margin-top: 24px; }
+    .send { flex-direction: column; align-items: flex-start; }
+    footer { padding-top: 64px; }
+    .ft { row-gap: 6px; }
+    .ft-mark { display: block; grid-column: 1 / -1; justify-self: start; padding-block: 8px; color: #ece9e2; }
+    .ft-mark svg { display: block; width: 72px; height: 28px; overflow: visible; }
+    .ft-mark path { fill: none; stroke: currentColor; stroke-width: 1.78; }
+    .ft-name { justify-self: start; }
+    .ft-meta span { line-height: 32px; }
+    .ft-meta { justify-content: flex-start; align-items: center; gap: 0 24px; }
+  }
+
+  /* ---------- 1000 to 1240px: tablets sideways and small laptops, on the full layout ---------- */
+  @media (min-width: 1000px) and (max-width: 1240px) {
+    .deck { grid-column: 1 / span 6; margin-top: 4.4vw; max-width: 25em; }
+    .ft-meta { grid-column: 5 / -2; gap: 22px; flex-wrap: nowrap; white-space: nowrap; }
+  }
+
+  /* ---------- 700 to 999px: tablets upright, phones sideways. Words on the left, drawing and detail on the right ---------- */
+  @media (min-width: 700px) and (max-width: 999px) {
+    .nav nav { gap: clamp(16px, 2.6vw, 26px); }
+    .deck { grid-column: 1 / span 8; }
+    .pr-deck, .ex-note { grid-column: 1 / span 9; }
+    .js:not(.still) .pin-in { grid-template-rows: 1fr auto auto 1.2fr; }
+    .js:not(.still) .run-head { grid-column: 1 / span 6; grid-row: 2; }
+    .js:not(.still) .stepbar { grid-column: 1 / span 6; grid-row: 3; }
+    .js:not(.still) .field { grid-column: 7 / -1; grid-row: 1 / -1; margin-top: 0; }
+    .stage h3 { font-size: clamp(1.6rem, 3.9vw, 2.4rem); }
+    .stage p { padding-right: 36px; }
+    .sv-h { grid-column: 1 / span 5; }
+    .sv-l { grid-column: 6 / -1; margin-top: 0; }
+    .svc { padding-block: 18px 22px; }
+    .svc .for { grid-column: 1 / span 5; grid-row: 1; }
+    .svc h3 { grid-column: 1 / span 5; grid-row: 2 / span 2; align-self: start; padding-right: 20px; }
+    .svc .do { grid-column: 6 / -1; grid-row: 1 / span 2; align-self: start; margin-top: 0; }
+    .svc .keep { grid-column: 6 / -1; grid-row: 3; }
+    .lg .k { grid-column: 1 / span 3; margin-bottom: 0; }
+    .lg p { grid-column: 4 / -1; }
+    .ab-text { grid-column: 1 / span 6; }
+    .disc { grid-column: 7 / -1; grid-row: 2; margin-top: 32px; }
+    .js form:not([hidden]) { display: grid; }
+    .fld { grid-column: span 6; margin-top: 0; }
+    .fld--msg { grid-column: 1 / -1; }
+    .send { margin-top: 0; }
+  }
+
+  /* ---------- Phones: the section links fold into a menu ---------- */
+  @media (max-width: 699px) {
+    .js .menu { display: inline-flex; align-items: center; order: 2; min-height: 44px; margin-right: -8px; padding: 0 8px; font: inherit; color: var(--fg); background: none; border: 0; border-radius: 0; cursor: pointer; }
+    .nav nav { gap: 6px; }
+    .nav nav a.nav-cta { margin-left: 0; padding-inline: 12px; }
+    .nav-links { display: block; position: absolute; left: 0; right: 0; top: 100%; padding: 4px var(--pad) 18px; background: var(--bg); border-bottom: 1px solid var(--rule); visibility: hidden; opacity: 0; transition: opacity 0.18s, visibility 0.18s, background-color 0.4s; }
+    .nav.open .nav-links { visibility: visible; opacity: 1; }
+    .nav nav .nav-links a { display: block; padding-block: 13px; font-size: 22px; line-height: 1.2; color: var(--fg); border-top: 1px solid var(--rule); }
+    .nav nav .nav-links a:first-child { border-top: 0; }
+    .nav nav .nav-links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+    html:not(.js) .nav-links { display: none; }
+  }
+  @media (max-width: 560px) { .mark-t { font-size: 16px; } }
+  @media (max-width: 359px) {
+    .mark svg { display: none; }
+    .pin-in { padding-top: calc(var(--nav) + 12px); padding-bottom: 8px; }
+    .stepbar { margin-top: 2px; }
+    .stage p { padding-top: 4px; font-size: 16px; line-height: 1.38; }
+    .field { margin-top: 8px; }
+    .js .snags li { font-size: 13px; line-height: 1.15; }
+  }
+
+  /* ---------- Fingers: nothing to tap is under 44px ---------- */
+  @media (max-width: 999px), (pointer: coarse) {
+    .mark { min-height: 44px; }
+    .nav nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav nav .nav-links a { min-height: 48px; }
+    .nt { min-height: 44px; }
+    .ft-name, .ft-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+    .ft, .ft-meta { align-items: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
-
-  .about-right p {
-    font-size: 15px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 1.25rem;
-  }
-  .about-right p:last-child { margin-bottom: 0; }
-
-  /* Contact */
-  #contact { background: var(--gray-100); }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 6rem;
-    align-items: start;
-  }
-
-  .contact-left h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3vw, 2.75rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 1rem;
-  }
-  .contact-left p {
-    font-size: 15px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.75;
-    margin-bottom: 2rem;
-  }
-
-  .contact-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .contact-detail-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 300;
-  }
-  .contact-detail-item span:first-child {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gray-400);
-    min-width: 60px;
-  }
-
-  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .form-row.full { grid-template-columns: 1fr; }
-
-  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-  .form-group label {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  input, textarea, select {
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 300;
-    color: var(--ink);
-    background: var(--white);
-    border: 1px solid var(--border-strong);
-    border-radius: 2px;
-    padding: 12px 14px;
-    outline: none;
-    transition: border-color 0.2s;
-    appearance: none;
-    width: 100%;
-  }
-  input:focus, textarea:focus, select:focus { border-color: var(--ink); }
-  input::placeholder, textarea::placeholder { color: var(--gray-400); }
-  textarea { resize: vertical; min-height: 120px; }
-
-  .form-submit { margin-top: 0.5rem; }
-
-  .btn-submit {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 32px;
-    background: var(--ink);
-    color: var(--white);
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    border: none;
-    border-radius: 2px;
-    cursor: none;
-    transition: opacity 0.2s, transform 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-submit:hover { opacity: 0.85; }
-  .btn-submit:active { transform: scale(0.98); }
-  .btn-submit:disabled { opacity: 0.5; }
-
-  .submit-arrow {
-    transition: transform 0.3s var(--ease-out);
-  }
-  .btn-submit:hover .submit-arrow { transform: translateX(4px); }
-
-  .success-msg {
-    display: none;
-    margin-top: 1rem;
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 300;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .success-msg.show { display: flex; }
-
-  /* Footer */
-  footer {
-    background: var(--ink);
-    padding: 2.5rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-logo {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    color: var(--white);
-  }
-  .footer-logo span { font-weight: 300; letter-spacing: 0.04em; color: var(--gray-600); }
-
-  .footer-right {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-  }
-  .footer-right span { font-size: 12px; color: var(--gray-600); font-weight: 300; }
-  .footer-email { font-size: 12px; color: var(--gray-600); font-weight: 300; text-decoration: none; transition: color 0.2s; }
-  .footer-email:hover { color: var(--white); }
-  .contact-email { font-size: 13px; color: var(--muted); font-weight: 300; text-decoration: none; transition: color 0.2s; letter-spacing: 0.01em; }
-  .contact-email:hover { color: var(--ink); }
-
-  /* Hover line effect for process steps */
-  .process-step .step-line {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 0;
-    height: 2px;
-    background: var(--ink);
-    transition: width 0.4s var(--ease-out);
-  }
-  .process-step:hover .step-line { width: 100%; }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    section { padding: 5rem 1.5rem; }
-    .hero { padding: 0 1.5rem; }
-    .hero-scroll { left: 1.5rem; }
-    .services-header, .process-header { grid-template-columns: 1fr; gap: 1.5rem; }
-    .services-grid { grid-template-columns: 1fr; }
-    .service-card:nth-child(3n) { border-right: none; }
-    .service-card:nth-child(n+4) { border-bottom: 1px solid var(--border); }
-    .service-card:last-child { border-bottom: none; }
-    .process-step { grid-template-columns: 48px 1fr; }
-    .step-desc { grid-column: 2; margin-top: -0.5rem; }
-    .stats-grid { grid-template-columns: 1fr 1fr; }
-    .stat-item:nth-child(2) { border-right: none; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-    .footer-right { flex-direction: column; gap: 0.5rem; }
-    .nav-links { gap: 1.25rem; }
-    .nav-cta { display: none; }
-    body { cursor: auto; }
-    .cursor, .cursor-ring { display: none; }
-    .form-row { grid-template-columns: 1fr; }
-  }
-
-  /* Number counter animation */
-  .count-up { display: inline-block; }
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<div class="draw" id="drawA" aria-hidden="true"></div>
 
-<nav id="nav">
-  <a href="#" class="logo">CDWK<span>&nbsp;Labs</span></a>
-  <div class="nav-links">
-    <a href="#services">Services</a>
-    <a href="#process">How it works</a>
-    <a href="#about">About</a>
-    <a href="#contact" class="nav-cta">Get in touch</a>
+<header class="nav">
+  <div class="grid nav-in">
+    <a class="mark" href="#top" aria-label="CDWK Labs, back to top">
+      <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M1 19H15.4C26.6 19 33 15.4 33 8.2A8 8 0 1 0 17 8.2C17 15.4 23.4 19 34.6 19H63"/></svg>
+      <span class="mark-t">CDWK Labs</span>
+    </a>
+    <nav aria-label="Primary">
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <div class="nav-links" id="navlinks">
+        <a href="#process">Process</a>
+        <a href="#services">Services</a>
+        <a href="#record">Record</a>
+        <a href="#about">About</a>
+      </div>
+      <a class="nav-cta" href="#contact">Write to us</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="grid-lines" id="gridLines"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">AI · Automation · Digital Operations</div>
-    <h1>We help organizations<br>work smarter <em>using AI.</em></h1>
-    <p class="hero-sub">CDWK Labs designs and delivers AI-enabled products, intelligent automation, and agentic workflows — turning complex business processes into efficient, scalable operations.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn btn-dark">Start a conversation</a>
-      <a href="#services" class="btn btn-outline">See what we do</a>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span class="scroll-label">Scroll</span>
+<main id="top">
+
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="grid hero-in">
+    <h1 id="h1"><span class="l"><i class="ln">We ma<span class="kp">k</span><span class="kp">e</span></i></span> <span class="l"><i class="ln">complex wor<span class="kp">k</span></i></span> <span class="l"><i class="ln" id="fl">flow.</i></span></h1>
+    <div class="kz" id="kz" aria-hidden="true"></div>
+    <p class="lede deck" id="deck"><b>People get their time back.</b> We untangle the processes that slow organizations down and rebuild them as products and agent workflows. Decisions move faster, and services scale.</p>
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- Services -->
-<section id="services">
-  <div class="container">
-    <div class="services-header">
-      <div>
-        <div class="section-label reveal">What we do</div>
-        <h2 class="reveal reveal-delay-1">Built for complexity.<br><em>Designed for clarity.</em></h2>
-      </div>
-      <p class="reveal reveal-delay-2">We meet organizations where they are — whether that's a federal department navigating a multi-year transformation, or a growing business looking to free up time for what matters.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-num">01</div>
-        <h3>AI-Enabled Product Delivery</h3>
-        <p>From discovery to deployment — we design and ship AI-enabled solutions that solve real operational problems, with clear requirements and measurable outcomes.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-2">
-        <div class="service-num">02</div>
-        <h3>Intelligent Automation & Agent Design</h3>
-        <p>We replace manual, repetitive work with AI agents and agentic workflows — freeing your team for higher-value work. We design, build, and govern automation at scale.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-3">
-        <div class="service-num">03</div>
-        <h3>AI Strategy & Governance</h3>
-        <p>Roadmaps, governance frameworks, and Centre of Excellence design — the foundation for responsible, scalable AI adoption in regulated environments.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-4">
-        <div class="service-num">04</div>
-        <h3>Digital Operations for SMBs</h3>
-        <p>We help small and mid-sized businesses identify where AI and automation can free up capacity — so you spend less time on overhead and more on the work that matters.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-5">
-        <div class="service-num">05</div>
-        <h3>Process Analysis & Service Design</h3>
-        <p>Before any solution, we understand the system. We map workflows, surface pain points, and design services that work for real users — the foundation of any AI initiative.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-6">
-        <div class="service-num">06</div>
-        <h3>Agile Delivery Leadership</h3>
-        <p>We lead cross-functional teams through structured, iterative delivery — backlogs, sprints, stakeholder alignment, and continuous improvement built in from day one.</p>
+<section class="paper" id="process" aria-labelledby="runhead">
+  <div class="grid pr-top" id="prtop">
+    <p class="lede pr-deck">We start by understanding the work, then move in small, tested steps, so that what gets built gets used.</p>
+  </div>
+  <div class="run">
+    <div class="pin" id="pin">
+      <canvas class="pcv" id="pcv" aria-hidden="true"></canvas>
+      <div class="grid pin-in" id="pinin">
+        <h2 class="run-head ui" id="runhead">Four passes of the comb</h2>
+        <ol class="stepbar" id="steps">
+          <li class="stage on"><h3><span class="n">1/4</span>Find where it snags</h3><p>We start with your workflows and the people in them. Interviews and process mapping show what needs to change.</p></li>
+          <li class="stage"><h3><span class="n">2/4</span>Try the fix small</h3><p>We prototype quickly and validate early. An agent or an automated workflow is tested before we commit to a full build.</p></li>
+          <li class="stage"><h3><span class="n">3/4</span>Pull it through</h3><p>We lead delivery in structured sprints, with scope kept clear and stakeholders aligned. You always know what is being built and why.</p></li>
+          <li class="stage"><h3><span class="n">4/4</span>Hand over the comb</h3><p>We document decisions and transfer knowledge. Your team owns what we built together, and can evolve it.</p></li>
+        </ol>
+        <div class="field" id="field" aria-hidden="true"></div>
+        <ul class="snags ui" id="snags" aria-label="Where the request snags; each pass removes one">
+          <li>Sent round twice for <span class="nb">sign-off</span></li>
+          <li>Re-keyed into a second system</li>
+          <li>Loops back for missing details</li>
+          <li>Waits on the one person who knows</li>
+        </ul>
+        <p class="ui ex-note" id="exnote"><span class="sw" aria-hidden="true"></span>The red thread is one access-to-information request; the grey strands are the rest of the work it moves through. <span class="ill">Illustrative. Not a client’s process.</span></p>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- Process -->
-<section id="process">
-  <div class="container">
-    <div class="process-header">
-      <div>
-        <div class="section-label reveal">How it works</div>
-        <h2 class="reveal reveal-delay-1">A process built on<br><em>real outcomes.</em></h2>
-      </div>
-      <p class="reveal reveal-delay-2">We don't start with solutions. We start with understanding — and work through a disciplined process that ensures what gets built actually gets used.</p>
-    </div>
-    <div class="process-steps">
-      <div class="process-step reveal">
-        <div class="step-line"></div>
-        <div class="step-num">01</div>
-        <div class="step-title">Discover the real problem</div>
-        <div class="step-desc">We start by understanding your workflows, users, and constraints. Through interviews, process mapping, and journey analysis, we define what actually needs to change — not just what looks broken on the surface.</div>
-      </div>
-      <div class="process-step reveal reveal-delay-1">
-        <div class="step-line"></div>
-        <div class="step-num">02</div>
-        <div class="step-title">Design the right solution</div>
-        <div class="step-desc">We prototype quickly and validate early. Whether that's an AI agent, an automated workflow, or a redesigned product — we test assumptions before committing to full builds.</div>
-      </div>
-      <div class="process-step reveal reveal-delay-2">
-        <div class="step-line"></div>
-        <div class="step-num">03</div>
-        <div class="step-title">Deliver with discipline</div>
-        <div class="step-desc">We lead delivery in structured sprints — keeping stakeholders aligned, scope clear, and momentum high. You always know what's being built, why, and when.</div>
-      </div>
-      <div class="process-step reveal reveal-delay-3">
-        <div class="step-line"></div>
-        <div class="step-num">04</div>
-        <div class="step-title">Build capability, not dependency</div>
-        <div class="step-desc">We document decisions, transfer knowledge, and leave your team equipped to own and evolve what we build together. The goal is lasting capability, not recurring contracts.</div>
-      </div>
+<section class="paper" id="services" aria-labelledby="svh">
+  <div class="grid">
+    <h2 class="sv-h" id="svh">Lines o<span class="kp">f</span> wor<span class="kp">k</span></h2>
+    <p class="lede sv-l">From a federal department in a <span class="nb">multi-year</span> transformation to a growing business.</p>
+    <div class="svcs">
+      <p class="sv-hd ui" aria-hidden="true"><span>You keep</span></p>
+      <div class="svc"><p class="ui for">AI-enabled product delivery</p><h3>Put a working product in front of the problem</h3><p class="do">From discovery to deployment, we ship <span class="nb">AI-enabled</span> solutions to operational problems.</p><p class="keep"><span class="sr">You keep: </span>A product in use, and the decisions behind it written&nbsp;down.</p></div>
+      <div class="svc"><p class="ui for">Intelligent automation and agent design</p><h3>Hand the repetitive work to agents</h3><p class="do">AI agents and agentic workflows take over manual, <span class="nb">rule-bound</span> work, governed at&nbsp;scale.</p><p class="keep"><span class="sr">You keep: </span>Working agents and workflows, and the controls that govern&nbsp;them.</p></div>
+      <div class="svc"><p class="ui for">AI strategy and governance</p><h3>Decide what to build, and how to govern it</h3><p class="do">Roadmaps and governance frameworks for regulated settings, up to the design of a Centre of&nbsp;Excellence.</p><p class="keep"><span class="sr">You keep: </span>A roadmap, and the framework to govern what it&nbsp;delivers.</p></div>
+      <div class="svc"><p class="ui for">Process analysis and service design</p><h3>See how the work runs, and redesign it</h3><p class="do">We map the workflow and rebuild the service around the people who use&nbsp;it.</p><p class="keep"><span class="sr">You keep: </span>A map of how the work runs today, and a design for how it&nbsp;should.</p></div>
+      <div class="svc"><p class="ui for">Agile delivery leadership</p><h3>Keep a long program shipping</h3><p class="do">Structured, iterative delivery with a clear backlog, sprint after&nbsp;sprint.</p><p class="keep"><span class="sr">You keep: </span>A delivery rhythm your team can run without&nbsp;us.</p></div>
+      <div class="svc"><p class="ui for">Digital operations for SMBs</p><h3>Free a small team from manual work</h3><p class="do">We help small and <span class="nb">mid-sized</span> businesses find where automation can free up&nbsp;capacity.</p><p class="keep"><span class="sr">You keep: </span>A short list of what to automate&nbsp;first.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Clients / Stats -->
-<section id="clients">
-  <div class="container">
-    <div class="clients-header">
-      <div class="section-label reveal" style="color:var(--gray-600)">Who we work with</div>
-      <h2 class="reveal reveal-delay-1">Trusted across government,<br><em>enterprise, and business.</em></h2>
-    </div>
-    <div class="clients-tags reveal reveal-delay-2">
-      <div class="client-tag">Federal government</div>
-      <div class="client-tag">Provincial government</div>
-      <div class="client-tag">Regulated enterprise</div>
-      <div class="client-tag">Financial services</div>
-      <div class="client-tag">Small & mid-sized business</div>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-item reveal">
-        <span class="stat-num" data-target="10" data-suffix="+">10+</span>
-        <span class="stat-label">years in product<br>& delivery</span>
-      </div>
-      <div class="stat-item reveal reveal-delay-1">
-        <span class="stat-num">$1B+</span>
-        <span class="stat-label">in programs<br>supported</span>
-      </div>
-      <div class="stat-item reveal reveal-delay-2">
-        <span class="stat-num" data-target="15" data-suffix="+">15+</span>
-        <span class="stat-label">departments<br>served</span>
-      </div>
-      <div class="stat-item reveal reveal-delay-3">
-        <span class="stat-num">Secret</span>
-        <span class="stat-label">clearance<br>held</span>
-      </div>
+<section class="paper" id="record" aria-labelledby="rch">
+  <div class="grid">
+    <h2 class="rc-h ui" id="rch">On the record</h2>
+    <ol class="stmts" id="stmts">
+      <li>Established automation Centres of Excellence for <i class="rd" style="--w:4.6em" title="Client name withheld" role="img" aria-label="Client name withheld"></i>.</li>
+      <li>Shipped <span class="nb">AI-enabled</span> products for <i class="rd" style="--w:5.8em" title="Client name withheld" role="img" aria-label="Client name withheld"></i>.</li>
+      <li>Led <span class="nb">enterprise-wide</span> workflow modernization at <i class="rd" style="--w:3.9em" title="Client name withheld" role="img" aria-label="Client name withheld"></i>.</li>
+      <li>Helped teams at <i class="rd" style="--w:5.2em" title="Client name withheld" role="img" aria-label="Client name withheld"></i> adopt emerging technology responsibly.</li>
+    </ol>
+    <p class="ui rc-note">Client names are not published.</p>
+    <div class="ledger" id="ledger">
+      <div class="lg"><p class="k ui">To date</p><p>10+ years in product and delivery, $1B+ in programs supported, and 15+ departments served.</p></div>
+      <div class="lg"><p class="k ui">Engagements</p><p>Grants and contributions; procurement; security screening; access to information and privacy; onboarding and offboarding.</p></div>
+      <div class="lg"><p class="k ui">Sectors</p><p>Federal government, provincial government, <span class="nb">post-secondary</span> education, regulated enterprise, financial services, and small and <span class="nb">mid-sized</span> business.</p></div>
+      <div class="lg"><p class="k ui">Clearance</p><p>Secret, held and active.</p></div>
     </div>
   </div>
 </section>
 
-<!-- About -->
-<section id="about">
-  <div class="container">
-    <div class="section-label reveal">About</div>
-    <div class="about-grid">
-      <div class="about-left">
-        <h2 class="reveal reveal-delay-1">Boutique by design.<br><em>Senior by default.</em></h2>
-        <br>
-        <div class="clearance-badge reveal reveal-delay-2">
-          <div class="badge-dot"></div>
-          Secret clearance active
-        </div>
-      </div>
-      <div class="about-right">
-        <p class="reveal reveal-delay-1">CDWK Labs is a boutique consultancy focused on AI-enabled delivery and intelligent automation. We bring deep experience in product management, business analysis, and service design to organizations navigating complex operational challenges.</p>
-        <p class="reveal reveal-delay-2">We've established automation Centres of Excellence, shipped AI-enabled government products, led enterprise-wide workflow modernization, and helped teams adopt emerging technology responsibly. We understand how organizations actually work — and what it takes to change them.</p>
-        <p class="reveal reveal-delay-3">We're not a large firm. That's intentional. You work directly with experienced practitioners — not account managers passing work to junior resources.</p>
-      </div>
+<section id="about" aria-labelledby="abh">
+  <div class="grid">
+    <h2 class="ab-h" id="abh">Small on purpose.</h2>
+    <div class="ab-text lede">
+      <p>CDWK Labs is a small Toronto firm. We deliver <span class="nb">AI-enabled</span> products and automation for organizations whose operations have become <span class="nb">hard to run.</span></p>
+      <p>We know how organizations work on the inside, and what it takes to change them.</p>
     </div>
+    <dl class="disc">
+      <div><dt class="ti">Product management</dt><dd>What to build, and in what order</dd></div>
+      <div><dt class="ti">Business analysis</dt><dd>How the work runs today</dd></div>
+      <div><dt class="ti">Service design</dt><dd>How it should run for the people who use&nbsp;it</dd></div>
+    </dl>
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- Contact -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <div class="section-label reveal">Contact</div>
-        <h2 class="reveal reveal-delay-1">Let's talk.</h2>
-        <p class="reveal reveal-delay-2">Tell us about what you're working on. We respond within one business day.</p>
-        <div class="contact-detail reveal reveal-delay-3">
-          <div class="contact-detail-item">
-            <span>Location</span>
-            <span>Toronto, ON</span>
-          </div>
-          <div class="contact-detail-item">
-            <span>Email</span>
-            <a href="mailto:jared@cdwk.ca" class="contact-email">jared@cdwk.ca</a>
-          </div>
-          <div class="contact-detail-item">
-            <span>Domain</span>
-            <span>cdwk.ca</span>
-          </div>
-          <div class="contact-detail-item">
-            <span>Cleared</span>
-            <span>Secret</span>
-          </div>
-        </div>
+<section class="signal" id="contact" aria-labelledby="cth">
+  <div class="grid ct">
+    <h2 class="ct-h" id="cth">Tell us what you’re wor<span class="kp">k</span>ing on.</h2>
+    <p class="lede ct-l">Write to us directly. We reply within one business day.</p>
+    <a class="mail" id="mail" href="mailto:jared@cdwk.ca">jared@cdwk.ca</a>
+    <button class="nt ui" id="nt" type="button" aria-expanded="false" aria-controls="form">Leave a note instead</button>
+    <form id="form" action="https://formspree.io/f/mvzyjevo" method="POST">
+      <div class="fld"><label class="ui" for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+      <div class="fld"><label class="ui" for="org">Organization</label><input id="org" name="organization" type="text" placeholder="Your organization" autocomplete="organization"></div>
+      <div class="fld"><label class="ui" for="email">Email</label><input id="email" name="email" type="email" placeholder="you@organization.ca" autocomplete="email" required></div>
+      <div class="fld"><label class="ui" for="sector">Sector</label>
+        <div class="sel"><select id="sector" name="sector">
+          <option value="" selected disabled>Select a sector</option>
+          <option>Federal government</option>
+          <option>Provincial government</option>
+          <option>Post-secondary education</option>
+          <option>Regulated enterprise</option>
+          <option>Financial services</option>
+          <option>Small and mid-sized business</option>
+          <option>Other</option>
+        </select></div>
       </div>
-      <form class="contact-form reveal reveal-delay-2" id="contactForm" action="https://formspree.io/f/mvzyjevo" method="POST">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required>
-          </div>
-          <div class="form-group">
-            <label for="organization">Organization</label>
-            <input type="text" id="organization" name="organization" placeholder="Your organization">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required>
-          </div>
-          <div class="form-group">
-            <label for="sector">Sector</label>
-            <select id="sector" name="sector">
-              <option value="" disabled selected>Select sector</option>
-              <option>Federal government</option>
-              <option>Provincial government</option>
-              <option>Enterprise</option>
-              <option>Small / mid-sized business</option>
-              <option>Other</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row full">
-          <div class="form-group">
-            <label for="message">What are you working on?</label>
-            <textarea id="message" name="message" placeholder="Describe the challenge or project…" required></textarea>
-          </div>
-        </div>
-        <div class="form-submit">
-          <button type="submit" class="btn-submit" id="submitBtn">
-            Send inquiry
-            <svg class="submit-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="success-msg" id="successMsg">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <circle cx="7" cy="7" r="6" stroke="#22c55e" stroke-width="1.5"/>
-              <path d="M4 7l2 2 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Thanks — we'll be in touch shortly.
-          </div>
-        </div>
-      </form>
-    </div>
+      <div class="fld fld--msg"><label class="ui" for="message">What are you working on?</label><textarea id="message" name="message" placeholder="The process, the people involved, what is slow" required></textarea></div>
+      <div class="send">
+        <p class="ui">We use these details only to reply to you.</p>
+        <span class="note ui" id="note" role="status"></span>
+        <button class="btn" type="submit">Send note</button>
+      </div>
+    </form>
   </div>
 </section>
 
-<footer>
-  <div class="footer-logo">CDWK<span>&nbsp;Labs Inc.</span></div>
-  <div class="footer-right">
-    <span>Toronto, ON</span>
-    <span>·</span>
-    <a href="mailto:jared@cdwk.ca" class="footer-email">jared@cdwk.ca</a>
-    <span>·</span>
-    <span>Secret Clearance</span>
-    <span>·</span>
-    <span>cdwk.ca</span>
+</main>
+
+<footer class="signal">
+  <div class="grid ft">
+    <a class="ft-mark" href="#top" aria-label="CDWK Labs, back to top"><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M1 19H15.4C26.6 19 33 15.4 33 8.2A8 8 0 1 0 17 8.2C17 15.4 23.4 19 34.6 19H63"/></svg></a>
+    <a class="ft-name" id="ftname" href="#top">CDWK Labs</a>
+    <p class="ft-meta ui"><span>Toronto, ON</span><span>cdwk.ca</span><span>© 2026 CDWK Labs Inc.</span><a href="#top">Back to top</a></p>
   </div>
 </footer>
 
+
+
 <script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const cursorRing = document.getElementById('cursorRing');
-  let cx = 0, cy = 0, rx = 0, ry = 0;
+// tangle.js: the hero drawing for Signal. Deterministic. Works in Node and in the browser.
+//
+// The bundle arrives at a gate; upstream of the gate its strands fray into a tangle that runs
+// off the top and right edges of the picture. Every strand is ONE continuous line from beyond
+// the edge to the gate: nothing ends inside the picture. Strand 0 is the red thread: it starts
+// as the underline of "flow.", crosses to the tangle, loops once and comes home with the rest.
+//
+// Lines are built from their heading, not from control points: a strand walks upstream from the
+// gate at constant speed, its heading steered gently toward where it leaves the frame, with slow
+// wander and whole turns (loops) laid on top. Curvature is continuous everywhere.
+//
+//   const T = Tangle.makeTangle({ seed, gates: [{x, y, a}], under: {x0, x1, y}, avoid: [[x0, y0, x1, y1], ...] });
+//   T.strands[i] = { i, red, cls, w, pts: [[x, y], ...] (edge -> gate), pieces: [[[x, y], ...], ...] }
+//   pieces = the strand cut where it passes UNDER another. Draw the pieces with butt caps.
+(function (root) {
+  const TAU = Math.PI * 2;
+  const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const sm5 = t => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };   // smootherstep: C2
+  const angd = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const DS = 2;
 
-  document.addEventListener('mousemove', e => {
-    cx = e.clientX; cy = e.clientY;
-    cursor.style.left = cx + 'px';
-    cursor.style.top = cy + 'px';
-  });
+  function makeTangle(o = {}) {
+    const W = o.w || 1440, H = o.h || 900, seed = o.seed == null ? 11 : o.seed;
+    const gates = o.gates, N = gates.length;
+    const under = o.under, avoid = o.avoid || [];
+    const PAD = o.pad == null ? 26 : o.pad;
+    const inAvoid = (x, y, m) => avoid.some(r => x > r[0] - m && x < r[2] + m && y > r[1] - m && y < r[3] + m);
+    // Where strands leave the frame: along the top edge, round the corner, down the right edge.
+    const topX0 = o.topX0 == null ? 760 : o.topX0, rightY1 = o.rightY1 == null ? 640 : o.rightY1;
+    const topLen = W + 90 - topX0, edgeLen = topLen + rightY1 + 90;
+    const edgePt = o.edgePt || (v => { const d = clamp(v) * edgeLen; return d < topLen ? [topX0 + d, -90] : [W + 90, -90 + (d - topLen)]; });   // page addition: a caller may pass its own exit edge
+    // Snarls: places where a few strands each throw a tight loop, so the loops interlock.
+    const Z = o.zone || [940, 150, 1380, 640], zx = t => lerp(Z[0], Z[2], t), zy = t => lerp(Z[1], Z[3], t);
+    const snarls = o.snarls || [[zx(0.33), zy(0.4)], [zx(0.8), zy(0.84)]];
+    const R0 = rng(seed * 7919 + 13);
+    // exit order follows gate order, shuffled within reach, so strands cross without every one crossing every other
+    const rank = gates.map((_, i) => ({ i, k: (i + 0.5) / N + (R0() - 0.5) * (o.shuffle == null ? 0.55 : o.shuffle) })).sort((a, b) => a.k - b.k);
+    const exitV = []; rank.forEach((e, j) => { exitV[e.i] = (j + 0.5) / N; });
+    const top = o.top == null ? 0 : o.top;
+    const out = (x, y) => x > W + 40 || y < top - 40 || x < -40 || y > H + 40;
 
-  function animateRing() {
-    rx += (cx - rx) * 0.12;
-    ry += (cy - ry) * 0.12;
-    cursorRing.style.left = rx + 'px';
-    cursorRing.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  document.querySelectorAll('a, button, .service-card, .process-step, .client-tag').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.classList.add('hover');
-      cursorRing.classList.add('hover');
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.classList.remove('hover');
-      cursorRing.classList.remove('hover');
-    });
-  });
-
-  // Nav scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // Grid lines in hero
-  const gridLines = document.getElementById('gridLines');
-  const vCount = 8, hCount = 6;
-  for (let i = 1; i < vCount; i++) {
-    const line = document.createElement('div');
-    line.className = 'grid-line v';
-    line.style.left = (i / vCount * 100) + '%';
-    line.style.animationDelay = (i * 0.15 + 0.3) + 's';
-    gridLines.appendChild(line);
-  }
-  for (let i = 1; i < hCount; i++) {
-    const line = document.createElement('div');
-    line.className = 'grid-line h';
-    line.style.top = (i / hCount * 100) + '%';
-    line.style.animationDelay = (i * 0.2 + 0.5) + 's';
-    gridLines.appendChild(line);
-  }
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+    const clsOf = i => { if (i === 0) return 0; const r = rng(seed * 331 + i * 53 + 7); return r() < (o.front == null ? 0.4 : o.front) ? 0 : 1; };
+    function walk(i, sub) {
+      const g = gates[i], r = rng(seed * 104729 + i * 7907 + sub * 31 + 1), back = clsOf(i) === 1;
+      let x = g.x, y = g.y, thb = g.a + Math.PI, s = 0;
+      const E = edgePt(lerp(0.02, 0.98, exitV[i]) + (r() - 0.5) * 0.04);
+      const sn = !back && r() < (o.pSnarl == null ? 0.5 : o.pSnarl) ? Math.floor(r() * snarls.length) : -1;
+      const via = sn >= 0 ? [snarls[sn][0] + (r() - 0.5) * 50, snarls[sn][1] + (r() - 0.5) * 40] : [zx(r()), zy(r())];
+      let phase = 0;
+      const wn = [0, 1, 2].map(() => ({ l: lerp(300, 900, r()), p: TAU * r(), a: lerp(0.1, 0.3, r()) }));
+      const loops = [];
+      {
+        if (r() < (o.pLoop == null ? 0.5 : o.pLoop) * (back ? 0.55 : 1.25)) loops.push({ s: lerp(190, 560, r()), L: TAU * lerp(52, 150, r() * r() * 0.5 + r() * 0.5), dir: r() < 0.5 ? 1 : -1 });
+        if (r() < 0.16) loops.push({ s: lerp(520, 860, r()), L: TAU * lerp(60, 120, r()), dir: r() < 0.5 ? 1 : -1 });
       }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  reveals.forEach(el => observer.observe(el));
-
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  // Form submit via Formspree
-  const form = document.getElementById('contactForm');
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    const msg = document.getElementById('successMsg');
-
-    btn.disabled = true;
-    btn.innerHTML = 'Sending…';
-
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (response.ok) {
-        btn.innerHTML = 'Sent';
-        msg.classList.add('show');
-        form.reset();
-      } else {
-        const data = await response.json();
-        btn.disabled = false;
-        btn.innerHTML = 'Send inquiry <svg class="submit-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        alert('Something went wrong. Please try again or email jared@cdwk.ca directly.');
+      let snarled = sn < 0;
+      const P = [[x, y]];
+      for (let n = 0; n < 4000; n++) {
+        const T = phase ? E : via;
+        const kp = phase ? 1 / 170 : 1 / 130;
+        thb += kp * angd(Math.atan2(T[1] - y, T[0] - x) - thb) * DS;
+        // keep clear of the words
+        for (const rc of avoid) {
+          const cx = clamp(x, rc[0], rc[2]), cy = clamp(y, rc[1], rc[3]), d = Math.hypot(x - cx, y - cy);
+          if (d < 110) { const away = Math.atan2(y - cy, x - cx); thb += (1 / 60) * (1 - d / 110) * angd(away - thb) * DS; }
+        }
+        if (!phase && Math.hypot(T[0] - x, T[1] - y) < 70) phase = 1;
+        if (!phase && s > 900) phase = 1;
+        if (!snarled && Math.hypot(snarls[sn][0] - x, snarls[sn][1] - y) < 64) { snarled = true; loops.push({ s: s + 4, L: TAU * lerp(24, 40, r()), dir: r() < 0.5 ? 1 : -1 }); }
+        let th = thb; const ramp = ss(40, 220, s);
+        for (const h of wn) th += h.a * ramp * Math.sin(TAU * s / h.l + h.p);
+        let busy = false;
+        for (const lp of loops) { const t = (s - lp.s) / lp.L; th += TAU * lp.dir * sm5(t); if (t > 0 && t < 1) busy = true; }
+        x += DS * Math.cos(th); y += DS * Math.sin(th); s += DS; P.push([x, y]);
+        if (!busy && out(x, y)) break;
       }
-    } catch (err) {
-      btn.disabled = false;
-      btn.innerHTML = 'Send inquiry <svg class="submit-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      alert('Something went wrong. Please try again or email jared@cdwk.ca directly.');
+      return { P, th: Math.atan2(P[P.length - 1][1] - P[P.length - 2][1], P[P.length - 1][0] - P[P.length - 2][0]) };
     }
+    const bad = P => { for (let k = 0; k < P.length; k += 3) if (inAvoid(P[k][0], P[k][1], PAD)) return true; return false; };
+
+    // The red thread, built forwards: underline, a long shallow rise across the picture, one loop in the tangle, home to the gate.
+    function redLine() {
+      const g = gates[0], ua = [Math.cos(g.a), Math.sin(g.a)];
+      const V = o.redVia || [[under.x1 + 330, under.y - 30], [zx(0.625), zy(0.3)], [g.x - 250 * ua[0], g.y - 250 * ua[1]]];
+      const loop = o.redLoop || { R: 60, dir: -1 };
+      let x = under.x1, y = under.y, thb = 0, s = 0, ph = 0, lp = null;
+      const P = []; for (let xx = under.x0; xx < under.x1; xx += DS) P.push([xx, under.y]);
+      P.push([x, y]);
+      for (let n = 0; n < 5000; n++) {
+        const T = V[ph], kp = ph === 0 ? 1 / 260 : 1 / 150;
+        thb += kp * angd(Math.atan2(T[1] - y, T[0] - x) - thb) * DS;
+        let th = thb, busy = false;
+        if (lp) { const t = (s - lp.s) / lp.L; th += TAU * lp.dir * sm5(t); busy = t > 0 && t < 1; }
+        x += DS * Math.cos(th); y += DS * Math.sin(th); s += DS; P.push([x, y]);
+        const d = Math.hypot(T[0] - x, T[1] - y);
+        if (ph === 0 && d < 90) ph = 1;
+        else if (ph === 1 && d < 70) { ph = 2; lp = { s: s + 2, L: TAU * loop.R, dir: loop.dir }; }
+        else if (ph === 2 && !busy && d < 46) break;
+      }
+      // join to the gate, tangents matched at both ends
+      const e = P[P.length - 1], q = P[P.length - 2], h = Math.atan2(e[1] - q[1], e[0] - q[0]);
+      const dd = Math.hypot(g.x - e[0], g.y - e[1]) * 0.4, c1 = [e[0] + dd * Math.cos(h), e[1] + dd * Math.sin(h)], c2 = [g.x - dd * ua[0], g.y - dd * ua[1]];
+      const nJ = Math.ceil(Math.hypot(g.x - e[0], g.y - e[1]) * 1.15 / DS);
+      for (let k = 1; k <= nJ; k++) { const t = k / nJ, m = 1 - t; P.push([m * m * m * e[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * g.x, m * m * m * e[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * g.y]); }
+      return P;
+    }
+
+    const strands = [];
+    for (let i = 0; i < N; i++) {
+      const red = i === 0; let pts;
+      if (red) pts = redLine();
+      else {
+        let best = null;
+        for (let sub = 0; sub < 80; sub++) {
+          const wk = walk(i, sub), e = wk.P[wk.P.length - 1], ended = out(e[0], e[1]);
+          if (ended && !bad(wk.P)) { best = wk; break; }
+          if (!best || (ended && !best.ended)) { best = wk; best.ended = ended; }
+        }
+        pts = best.P.slice().reverse();              // edge -> gate
+      }
+      const r = rng(seed * 977 + i * 59 + 3);
+      const cls = clsOf(i);
+      const zs = [0, 1, 2].map(() => ({ l: lerp(120, 420, r()), p: TAU * r() }));
+      const z = pts.map((_, k) => { let v = 0; for (const h of zs) v += Math.sin(TAU * k * DS / h.l + h.p); return v; });
+      strands.push({ i, red, cls, w: red ? 2 : cls ? 1.1 : 1.6, pts, z });
+    }
+
+    // ---- Crossings: decide who is over, and cut the one underneath ----
+    const CELL = 16, grid = new Map(), key = (cx, cy) => (cx + 50) * 4096 + (cy + 50);
+    strands.forEach((s, si) => { for (let k = 0; k < s.pts.length - 1; k++) { const a = s.pts[k]; const kk = key(Math.floor(a[0] / CELL), Math.floor(a[1] / CELL)); (grid.get(kk) || grid.set(kk, []).get(kk)).push([si, k]); } });
+    const cuts = strands.map(() => []), seen = new Set();
+    const gateR = o.gateR == null ? 150 : o.gateR, g0 = gates[Math.floor(N / 2)];
+    const test = (A, B) => {
+      const [si, k] = A, [sj, l] = B; if (si === sj && Math.abs(k - l) < 14) return;
+      const id = si < sj || (si === sj && k < l) ? si + ':' + k + ':' + sj + ':' + l : sj + ':' + l + ':' + si + ':' + k; if (seen.has(id)) return;
+      const p = strands[si].pts[k], p2 = strands[si].pts[k + 1], q = strands[sj].pts[l], q2 = strands[sj].pts[l + 1];
+      const rx = p2[0] - p[0], ry = p2[1] - p[1], sx = q2[0] - q[0], sy = q2[1] - q[1], den = rx * sy - ry * sx; if (Math.abs(den) < 1e-9) return;
+      const t = ((q[0] - p[0]) * sy - (q[1] - p[1]) * sx) / den, u = ((q[0] - p[0]) * ry - (q[1] - p[1]) * rx) / den; if (t < 0 || t >= 1 || u < 0 || u >= 1) return;
+      seen.add(id);
+      const sinA = Math.abs(den) / (Math.hypot(rx, ry) * Math.hypot(sx, sy));
+      if (sinA < (o.minSin == null ? 0.42 : o.minSin)) return;                                       // strands lying together are not knocked out: bundles never look dashed
+      if (Math.hypot(p[0] - g0.x, p[1] - g0.y) < gateR) return;      // nor where they gather at the gate
+      const S1 = strands[si], S2 = strands[sj];
+      const over1 = S1.red !== S2.red ? S1.red : S1.cls !== S2.cls ? S1.cls < S2.cls : si === sj ? k > l : S1.z[k] > S2.z[l];
+      const O = over1 ? S1 : S2, U = over1 ? [sj, l] : [si, k];
+      if (O.cls === 1) return;                                       // the far layer is simply drawn; only near strands (and the thread) cut
+      cuts[U[0]].push([U[1], Math.min(6.5, (O.w / 2 + 2.4) / sinA)]);
+    };
+    for (const [kk, list] of grid) {
+      const cx = Math.floor(kk / 4096) - 50, cy = kk % 4096 - 50;
+      for (let dx = 0; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { if (dx === 0 && dy < 0) continue; const other = grid.get(key(cx + dx, cy + dy)); if (!other) continue; for (const A of list) for (const B of other) if (A !== B) test(A, B); }
+    }
+    let nx = 0;
+    strands.forEach((s, si) => {
+      const n = s.pts.length, hide = new Uint8Array(n);
+      for (const [k, half] of cuts[si]) { const d = Math.ceil(half / DS); for (let j = Math.max(0, k - d + 1); j <= Math.min(n - 1, k + d); j++) hide[j] = 1; }
+      const pieces = []; let cur = null;
+      for (let k = 0; k < n; k++) { if (hide[k]) { cur = null; continue; } if (!cur) pieces.push(cur = []); cur.push(s.pts[k]); }
+      s.pieces = pieces.filter(p => p.length > 2); s.crossings = cuts[si].length; nx += cuts[si].length;
+    });
+    return { strands, N, snarls, crossings: nx };
+  }
+  const api = { makeTangle };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tangle = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wideMQ = matchMedia('(min-width: 1000px)');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const TAU = Math.PI * 2, HP = Math.PI / 2, N = 24, STEP = 3;
+  const INK = [14, 15, 18], PAPER = [236, 233, 226], DARK = [18, 19, 22], NEAR = [236, 233, 226], FAR = [111, 111, 112];
+  const RED_INK = '#e0322b', RED = '#c8191f';
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * clamp(t)));
+  const css = c => `rgb(${c.join(',')})`;
+  const ROPE_INK = FAR, ROPE_PAPER = mix(PAPER, DARK, 0.56);
+  const doc = el => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, r: r.right + scrollX, b: r.bottom + scrollY }; };
+  const snap = v => Math.round(v) + 0.5;
+  const pt = (x, y) => ({ x, y });
+  const G = {};
+
+  function seg(P, x0, y0, x1, y1) {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, n = Math.max(1, Math.ceil(L / STEP));
+    for (let j = P.length ? 1 : 0; j <= n; j++) P.push(pt(x0 + dx * j / n, y0 + dy * j / n));
+  }
+  function arc(P, cx, cy, r, a0, a1) {
+    const n = Math.max(4, Math.ceil(Math.abs(a1 - a0) * r / 2));
+    for (let j = 1; j <= n; j++) { const a = a0 + (a1 - a0) * j / n; P.push(pt(cx + r * Math.cos(a), cy + r * Math.sin(a))); }
+  }
+  function cubic(P, a, b, c, d, n = 24) {
+    for (let j = P.length ? 1 : 0; j <= n; j++) { const t = j / n, u = 1 - t; P.push(pt(u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1])); }
+  }
+  const path = (c, P, keep) => { c.beginPath(); let on = false; for (const p of P) { if (p.jump) on = false; if (keep && !keep(p)) { on = false; continue; } on ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); on = true; } };
+
+  // ---------- The gate: where the tangle becomes the rope. Settings from the reference drawing ----------
+  const GA = 164 * Math.PI / 180, GX = 840, GY = 680, SP = 2.3;
+  const slotOf = i => i === 0 ? 15 : (i <= 8 ? 24 - i : 23 - i);
+  const S = Array.from({ length: N }, (_, i) => { const r = ((s) => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(4242 + i * 97); return { i, slot: slotOf(i), la: 520 + 600 * r(), pa: TAU * r(), ra: 0.4 + 0.8 * r(), fa: 260 + 200 * r(), fpa: TAU * r(), fb: 110 + 70 * r(), fpb: TAU * r() }; });
+
+  // ---------- Hero: the tangle, generated in the 1440 x 900 reference frame and scaled to the page ----------
+  function buildHero() {
+    const s = G.W / 1440, rc = el => { const r = el.getBoundingClientRect(); return [(r.left + scrollX) / s, (r.top + scrollY) / s, (r.right + scrollX) / s, (r.bottom + scrollY) / s]; };
+    const fs = parseFloat(getComputedStyle($('#h1')).fontSize) / s;
+    const lines = $$('.ln').map(rc).map(r => [r[0], r[1] + fs * 0.12, r[2], r[3] - fs * 0.1]);
+    const fl = rc($('#fl')), yU = Math.round(fl[3] - fs * 0.075) + 0.5;
+    const n = [-Math.sin(GA), Math.cos(GA)];
+    const gates = S.map(st => { const d = (st.slot - 11.5) * SP; return { x: GX + n[0] * d, y: GY + n[1] * d, a: GA, d }; });
+    G.T = Tangle.makeTangle({ seed: 32, gates, top: 64, topX0: 900, rightY1: 660, under: { x0: fl[0] + fs * 0.02, x1: fl[2] + 4, y: yU }, avoid: [...lines, rc($('#deck'))], shuffle: 0.55, front: 0.4, pLoop: 0.5, pSnarl: 0.42 });
+    G.s = s; G.gates = gates;
+    // the rope's centre line: out of the gate on its heading, curving down into the left lane
+    const B0 = [GX * s, GY * s], B3 = [G.laneL, G.heroB + 70], B1 = [B0[0] + 330 * s * Math.cos(GA), B0[1] + 330 * s * Math.sin(GA)], B2 = [B3[0], B3[1] - 250 * s];
+    const C = []; cubic(C, B0, B1, B2, B3, 220);
+    let L = 0; const pts = C.map((p, j) => { if (j) L += Math.hypot(p.x - C[j - 1].x, p.y - C[j - 1].y); return { x: p.x, y: p.y, L }; });
+    G.rc = { pts, Lc: L, yV: B3[1] };
+  }
+  // a strand's offset from the rope's centre line: exactly its gate offset at the gate, then the lane's pitch.
+  // Beyond the first 220px it takes a slow, loose wander. The red thread works its way across the rope to its outside edge
+  function dRope(st, L) {
+    const g0 = (st.slot - 11.5) * SP * G.s, lane = (st.slot - 11.5) * 3, base = lerp(g0, lane, ss(0, 420, L));
+    const red = st.i === 0 ? lerp(0, (-0.5 - st.slot) * 3 - 1, ss(G.rc.Lc * 0.55, G.rc.Lc + 520, L)) : 0;
+    return base + red + ss(220, 620, L) * 2.6 * st.ra * Math.sin(TAU * L / st.la + st.pa);
+  }
+  function ropeAt(st, L) {
+    const RC = G.rc; let p, t;
+    if (L <= RC.Lc) { let j = 1; while (j < RC.pts.length - 1 && RC.pts[j].L < L) j++; const a = RC.pts[j - 1], b = RC.pts[j], q = (L - a.L) / (b.L - a.L || 1); p = [lerp(a.x, b.x, q), lerp(a.y, b.y, q)]; t = [b.x - a.x, b.y - a.y]; const m = Math.hypot(...t) || 1; t = [t[0] / m, t[1] / m]; }
+    else { p = [G.laneL, RC.yV + (L - RC.Lc)]; t = [0, 1]; }
+    const d = dRope(st, L); return [p[0] - t[1] * d, p[1] + t[0] * d];
+  }
+  const ropeL = y => G.rc.Lc + y - G.rc.yV;   // rope length at a page y in the lane
+
+  // ---------- Canvases ----------
+  const tile = (host, o) => { const cv = document.createElement('canvas'); host.append(cv); return Object.assign({ cv, ctx: cv.getContext('2d'), y0: 0, y1: 1, s: 1 }, o); };
+  const DA = $('#drawA'), TA = tile(DA), TS = tile(DA), TB = tile(DA), TC = tile(DA);
+  function place(T, y0, y1) {
+    const h = Math.max(1, Math.round(y1 - y0)), s = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(9e6 / (G.W * h)));
+    Object.assign(T, { y0, y1: y0 + h, s }); T.cv.style.cssText = `top:${y0}px;width:${G.W}px;height:${h}px`;
+    T.cv.width = Math.round(G.W * s); T.cv.height = Math.round(h * s);
+    T.ctx.setTransform(s, 0, 0, s, 0, -y0 * s); T.ctx.lineJoin = 'round'; T.ctx.lineCap = 'round';
+  }
+
+  function paintHero() {
+    const c = TA.ctx, T = G.T, s = G.s;
+    c.clearRect(0, TA.y0, G.W, TA.y1 - TA.y0);
+    if (G.wide || G.phoneT) {
+      const Tt = G.wide ? T : G.phoneT, k = G.wide ? s : 1;
+      c.save(); c.scale(k, k); c.lineCap = 'butt'; c.lineJoin = 'round';
+      const order = Tt.strands.slice().sort((x, y) => (y.cls - x.cls) || (x.red - y.red));
+      for (const st of order) {
+        c.strokeStyle = st.red ? RED_INK : st.cls ? css(FAR) : css(NEAR); c.lineWidth = st.w;
+        for (const pc of st.pieces) { c.beginPath(); pc.forEach((q, j) => j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }
+      }
+      c.restore();
+    }
+    if (!G.wide) return;
+    // the rope: from each strand's gate point, on its heading, in its tangle colour and weight, easing to the rope's over 220px
+    const Lend = ropeL(G.pinY + 6);
+    const strokeRun = (st, L0, L1, col, w) => { c.beginPath(); for (let L = L0; L <= L1 + 0.01; L += STEP) { const [x, y] = ropeAt(st, Math.min(L, L1)); L === L0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
+    const T0 = G.T.strands;
+    const order = S.slice().sort((a, b) => (T0[b.i].cls - T0[a.i].cls) || (a.i === 0) - (b.i === 0));
+    for (const ground of ['ink', 'paper']) {
+      c.save(); c.beginPath(); ground === 'ink' ? c.rect(0, 0, G.W, G.heroB) : c.rect(0, G.heroB, G.W, 1e5); c.clip();
+      c.lineCap = 'round';
+      for (const st of order) {
+        const ts = T0[st.i], red = st.i === 0;
+        const c0 = red ? null : ts.cls ? FAR : NEAR, w0 = red ? 2 * s : ts.w * s, flat = ground === 'ink' ? ROPE_INK : ROPE_PAPER;
+        const rcol = ground === 'ink' ? RED_INK : RED;
+        if (red) { strokeRun(st, 0, Lend, rcol, 2); continue; }
+        c.lineCap = 'butt';
+        strokeRun(st, 0, Lend, css(flat), 1);
+        if (ground === 'ink') {
+          const a = ropeAt(st, 0), b = ropeAt(st, 220), gr = c.createLinearGradient(a[0], a[1], b[0], b[1]);
+          gr.addColorStop(0, `rgba(${c0.join(',')},1)`); gr.addColorStop(1, `rgba(${c0.join(',')},0)`);
+          strokeRun(st, 0, 220, gr, w0);
+        }
+        c.lineCap = 'round';
+      }
+      c.restore();
+    }
+  }
+
+  // ---------- The comb stage ----------
+  const SNAG_W = [190, 120, 100, 180], SNAG_H = [96, 34, 64, 32];
+  function snagPts(P, kind, x, y, sz, sc, Rv) {   // the thread travels right along y; everything rises above it
+    const w = SNAG_W[kind] * sc;
+    if (kind === 0) {          // sent round twice: a wide detour up and back
+      const h = SNAG_H[0] * sc * sz;
+      cubic(P, [x, y], [x + w * 0.28, y], [x + w * 0.12, y - h], [x + w * 0.5, y - h], 20);
+      cubic(P, [x + w * 0.5, y - h], [x + w * 0.88, y - h], [x + w * 0.72, y], [x + w, y], 20);
+    } else if (kind === 1) {   // re-keyed: cut, a tick at each cut end, picked up a step above
+      const g = 18 * sc * sz, d = 22 * sc * sz, tk = 10 * sc * sz, xc = x + w * 0.3;
+      cubic(P, [x, y], [x + w * 0.1, y], [x + w * 0.2, y], [xc, y], 10);
+      if (sz > 0.04) {
+        const a = pt(xc, y - tk); a.jump = 1; P.push(a); P.push(pt(xc, y + tk));
+        const b = pt(xc + g, y - d - tk); b.jump = 1; P.push(b); P.push(pt(xc + g, y - d + tk));
+        const e = pt(xc + g, y - d); e.jump = 1; P.push(e);
+        cubic(P, [xc + g, y - d], [x + w * 0.62, y - d], [x + w * 0.66, y], [x + w, y], 18);
+      } else cubic(P, [xc, y], [xc + 20, y], [x + w - 20, y], [x + w, y], 18);
+    } else if (kind === 2) {   // loops back: one full loop, crossing itself
+      const k = w / 26, X = (a, b) => [x + (a - 12) * k, y - (21 - b) * k * 0.9 * sz];
+      cubic(P, X(12, 21), X(20, 21), X(27, 17), X(29.5, 11), 12); cubic(P, X(29.5, 11), X(32, 4), X(29.4, 1), X(25, 1), 10);
+      cubic(P, X(25, 1), X(20.6, 1), X(18, 4), X(20.5, 11), 10); cubic(P, X(20.5, 11), X(23, 17), X(30, 21), X(38, 21), 12);
+    } else {                   // waits: round and round in place
+      const n = 120, R = (Rv || 16 * sc) * sz;
+      for (let j = 1; j <= n; j++) { const u = j / n, env = Math.sin(Math.PI * u) ** 2; P.push(pt(x + w * u - R * env * Math.sin(TAU * 5 * u), y - R * env * (1 - Math.cos(TAU * 5 * u)))); }
+    }
+    return x + (kind === 2 ? 26 * (w / 26) : w);
+  }
+  const AMPS = [1, 0.52, 0.24, 0.09, 0];
+  function setupPin() {
+    if (!G.wide) return setupPinV();
+    const pin = $('#pin'), cv = $('#pcv'), pr = pin.getBoundingClientRect(), rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height, r: r.right - pr.left, b: r.bottom - pr.top }; };
+    const W = G.W, h = pin.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2), f = rel($('#field')), wide = G.wide;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(h * dpr); cv.style.width = W + 'px'; cv.style.height = h + 'px';
+    const sc = wide ? 1 : clamp(f.w / 1000, 0.3, 1);
+    const top = wide ? Math.max(rel($('#steps')).b + 40 + 34 + 10 + SNAG_H[0], f.y + 90) : f.y + 40 * sc + 12;
+    const bot = wide ? f.b - 56 : f.b - 8, pitch = (bot - top) / 23;
+    const rows = Array.from({ length: N }, (_, r) => snap(top + r * pitch));
+    const fx0 = wide ? G.col2 + 12 : f.x + 4, gx = wide ? snap(G.xr - 96) : snap(f.r - 4), fx1 = wide ? gx - 280 * Math.min(1, W / 1440) : f.r - 70;
+    const rad = j => 20 + (23 - j) * 3, cy = snap(rows[23] + 10);
+    // rows: the red thread on top; the rest in the order they lie across the rope, outside edge first, so the turn out of the lane crosses nothing
+    const greys = S.filter(s => s.i).sort((a, b) => a.slot - b.slot);
+    S[0].row = 0; greys.forEach((s, j) => { s.row = j + 1; });
+    const sx = [0.1, 0.33, 0.56, 0.77].map(q => lerp(fx0 + 40, fx1, q)), sn = Math.min(1, (fx1 - fx0 - 40) / 773);
+    G.pin = { cv, ctx: cv.getContext('2d'), dpr, W, h, wide, sc, sn, ox: rel($('#pinin')).x, rows, pitch, top, bot, fx0, fx1, gx, cy, rad, sx, y0: doc(pin).y, labels: $$('#snags li') };
+    G.bx = j => gx + rad(j);   // where row j runs down the right lane
+  }
+  function scene(t) {
+    const P = G.pin; if (!P) return;
+    if (P.v) return sceneV(t);
+    const { ctx: c, dpr, W, sc, sn, ox, rows, pitch, fx0, fx1, gx, cy, rad, sx, wide } = P;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, P.h); c.lineJoin = 'round'; c.lineCap = 'round';
+    const u = clamp((t - 0.05) / 0.88) * 4, done = t >= 0.93, k = done ? 4 : Math.min(3, Math.floor(u)), fr = done ? 1 : u - k;
+    const combX = done ? fx1 + 30 : lerp(fx0 - 30, fx1 + 30, fr);
+    // ahead of the comb the field is as tangled as the last pass left it; just behind it, one level calmer; at the teeth, straight
+    const amp = x => {
+      if (k >= 4) return 0;
+      const ahead = AMPS[k] * ss(combX + 12, combX + 160, x), behind = AMPS[k + 1] * ss(combX - 20, combX - 170, x);
+      return (x >= combX ? ahead : behind) * ss(fx0, fx0 + 110, x) * (1 - ss(fx1 - 150, fx1 - 10, x));
+    };
+    const sz = j => j < k ? 0 : j > k ? 1 : 1 - ss(sx[j] - 110, sx[j] - 14, combX);
+    const slackE = done ? 0 : 1 - (k + fr) / 4;
+    const paths = [];
+    for (const st of S) {
+      const Pp = [], row = rows[st.row], A = 30 * sc, i = st.i;
+      const n = x => 0.66 * Math.sin(TAU * x / st.fa + st.fpa) + 0.34 * Math.sin(TAU * x / st.fb + st.fpb);
+      if (wide) {   // in from the rope: down the lane, then one turn into its row
+        const xr = y => ropeAt(st, ropeL(P.y0 + y))[0];
+        const R = Math.max(30, fx0 - xr(row - 60)), yT = row - R;
+        for (let y = 0; y <= yT; y += STEP) Pp.push(pt(xr(y), y));
+        const x0 = xr(yT); cubic(Pp, [x0, yT], [x0, yT + R * 0.55], [fx0 - R * 0.55, row], [fx0, row], 26);
+      } else Pp.push(pt(fx0, row));
+      let x = fx0;
+      const wav = xx => i ? A * amp(xx) * n(xx) : 0;
+      const run = xe => { for (; x < xe; x += 3) { const xx = Math.min(x + 3, xe); Pp.push(pt(xx, row + wav(xx))); } };
+      if (!i) for (let j = 0; j < 4; j++) { run(sx[j]); x = snagPts(Pp, j, x, row, sz(j), sn); }
+      run(fx1);
+      // gathered into a compact ribbon, then turned down the right lane on one family of concentric arcs
+      const j = st.row, yg = cy - rad(j), n0 = Pp.length;
+      cubic(Pp, [fx1, row], [lerp(fx1, gx, 0.55), row], [lerp(fx1, gx, 0.45), yg], [gx, yg], 40);
+      arc(Pp, gx, cy, rad(j), -HP, 0);
+      const xd = gx + rad(j);
+      for (let y = cy; y <= P.h + 4; y += STEP) Pp.push(pt(xd, y));
+      if (slackE) for (let q = n0; q < Pp.length; q++) { const p = Pp[q], w = slackE * ss(0, 30, q - n0); p.x += w * 8 * sc * n(p.y * 1.3 + 50); p.y += w * 9 * sc * n(p.x); }
+      if (!wide) Pp.length = n0 + 1;
+      paths.push([st, Pp]);
+    }
+    const bg = css(PAPER), grey = css(ROPE_PAPER);
+    for (const [st, Pp] of paths) { if (!st.i) continue; path(c, Pp); c.strokeStyle = bg; c.lineWidth = 3; c.stroke(); c.strokeStyle = grey; c.lineWidth = 1; c.stroke(); }
+    const red = paths[0][1];
+    path(c, red); c.strokeStyle = bg; c.lineWidth = 6; c.stroke(); c.strokeStyle = RED; c.lineWidth = 2; c.stroke();
+    // the comb: a 3px spine with a grip, and 25 teeth between the rows pointing upstream
+    const ink = css(DARK), xc = Math.round(combX) + 0.5;
+    c.strokeStyle = ink; c.lineCap = 'round';
+    c.lineWidth = 3; c.beginPath(); c.moveTo(xc, rows[0] - pitch / 2 - 6); c.lineTo(xc, rows[23] + pitch / 2 + 6); c.stroke();
+    c.lineWidth = 7; c.beginPath(); c.moveTo(xc, rows[0] - pitch / 2 - 40 * sc); c.lineTo(xc, rows[0] - pitch / 2 - 10); c.stroke();
+    c.lineWidth = 2;
+    for (let r = 0; r <= 24; r++) { const y = Math.round(rows[0] + (r - 0.5) * pitch) + 0.5; c.beginPath(); c.moveTo(xc - 2, y); c.lineTo(xc - 2 - 14 * Math.max(sc, 0.6), y); c.stroke(); }
+    // the snag labels sit beside their snags, with a short leader; once combed out they are struck through
+    const axOf = j => sx[j] + (j === 1 ? SNAG_W[1] * 0.4 : SNAG_W[j] * 0.5) * sn;
+    P.labels.forEach((li, j) => {
+      const gone = sz(j) < 0.5; li.classList.toggle('gone', gone);
+      const ax = axOf(j), ay = rows[0] - SNAG_H[j] * sn - 6, lx = ax + 18;
+      li.style.maxWidth = j === 1 || j === 2 ? `min(11em, ${Math.round(axOf(j + 1) - lx - 6)}px)` : '';   // wrap before the next label's leader
+      let ly = ay - 14 - li.offsetHeight;
+      if (!j) { const nx = P.labels[1]; ly = Math.min(ly, rows[0] - SNAG_H[1] * sn - 20 - nx.offsetHeight - 4 - li.offsetHeight); }   // the first label sits clear above the second
+      li.style.left = Math.round(lx - ox) + 'px'; li.style.top = Math.round(ly) + 'px';   // ox: the grid is centred on wide monitors
+      if (!gone) { c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(ax + 2, ay); c.lineTo(lx - 4, ly + li.offsetHeight - 6); c.stroke(); }
+    });
+    showStep(Math.min(3, k));
+  }
+  function showStep(on) { if (G.stepOn !== on) { G.stepOn = on; $$('.stage').forEach((li, j) => li.classList.toggle('on', j === on)); } }
+
+  // ---------- The comb, upright, for narrow screens ----------
+  // The bundle left the hero by the right edge. It comes back in from the right, turns down into 24 columns with the red
+  // thread outermost, and is combed downwards. The grey strands leave by the left edge; the thread carries on down the page.
+  function setupPinV() {
+    const pin = $('#pin'), cv = $('#pcv'), pr = pin.getBoundingClientRect(), fr = $('#field').getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = G.W, h = pin.clientHeight, f = { x: fr.left - pr.left, y: fr.top - pr.top, w: fr.width, h: fr.height, r: fr.right - pr.left, b: fr.bottom - pr.top };
+    cv.width = Math.round(W * dpr); cv.height = Math.round(h * dpr); cv.style.width = W + 'px'; cv.style.height = h + 'px';
+    const pe = f.h < 420 ? 1.5 : 2, cr = clamp(f.h / 24, 10, 26), pc = clamp(f.w * 0.38, 104, 230) / 23, x0 = snap(f.x + 14);
+    const X = Array.from({ length: N }, (_, j) => j === 23 ? snap(x0 + 23 * pc) : x0 + j * pc), red = X[23];
+    const yE0 = snap(f.y + 4), y0 = yE0 + 23 * pe + cr, y1 = Math.round(f.b - 4 - 23 * pe - cr), L = y1 - y0, slot = L / 4, w = slot * 0.8, ext = clamp(f.w * 0.13, 34, 84);
+    const ss4 = [Math.min(w / 190, ext / 96, 1), Math.min(w / 120, ext / 32, 1.3), Math.min(w / 100, ext / 69), Math.min(w / 180, 1)], R3 = Math.min(ext / 2, w / 6);
+    const yc = [0, 1, 2, 3].map(j => y0 + slot * (j + 0.5)), sy = yc.map((y, j) => y - SNAG_W[j] * ss4[j] / 2);
+    const reach = [96 * ss4[0], 32 * ss4[1], 69 * ss4[2], 2 * R3], lx = Math.round(red + Math.max(...reach) + 16);
+    const greys = S.filter(s => s.i).sort((a, b) => a.slot - b.slot);
+    S[0].col = 23; greys.forEach((s, j) => { s.col = 22 - j; });
+    const labels = $$('#snags li'), ox = $('#pinin').getBoundingClientRect().left - pr.left, oy = $('#pinin').getBoundingClientRect().top - pr.top;
+    labels.forEach((li, j) => {
+      li.style.width = Math.round(Math.min(W - 10 - lx, 170)) + 'px'; li.style.maxWidth = 'none'; li.style.left = lx - ox + 'px';
+      li.style.top = Math.round(Math.max(yE0 + 23 * pe + 8, yc[j] - li.offsetHeight / 2) - oy) + 'px';
+    });
+    G.redX = red;
+    G.pin = { v: true, ctx: cv.getContext('2d'), dpr, W, h, pe, cr, pc, X, red, yE0, y0, y1, L, sy, yc, ss4, R3, reach, lx, labels, kf: clamp(L / 700, 0.36, 1) };
+  }
+  function sceneV(t) {
+    const { ctx: c, dpr, W, h, pe, cr, pc, X, red, yE0, y0, y1, sy, yc, ss4, R3, reach, lx, labels, kf } = G.pin;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, h); c.lineJoin = 'round'; c.lineCap = 'round';
+    const u = clamp((t - 0.05) / 0.88) * 4, done = t >= 0.93, k = done ? 4 : Math.min(3, Math.floor(u)), fr = done ? 1 : u - k;
+    const cb = done ? y1 : lerp(y0, y1, fr), D = 160 * kf;
+    const amp = y => {
+      if (k >= 4) return 0;
+      return (y >= cb ? AMPS[k] * ss(cb + 12 * kf, cb + D, y) : AMPS[k + 1] * ss(cb - 20 * kf, cb - D, y)) * ss(y0, y0 + D * 0.6, y) * (1 - ss(y1 - D * 0.8, y1, y));
+    };
+    const sz = j => j < k ? 0 : j > k ? 1 : 1 - ss(sy[j] - 8, lerp(sy[j], yc[j], 0.9), cb);   // each snag gives as the comb goes through it
+    const slack = done ? 0 : 1 - (k + fr) / 4, cxT = red + cr, cxB = X[0] - cr;
+    const ell = (P, cx, cy, rx, ry, a0, a1) => { for (let q = 0; q <= 22; q++) { const a = lerp(a0, a1, q / 22); P.push(pt(cx + rx * Math.cos(a), cy + ry * Math.sin(a))); } };
+    const paths = S.map(st => {
+      const P = [], j = st.col, x = X[j], n = v => 0.66 * Math.sin(TAU * v / kf / st.fa + st.fpa) + 0.34 * Math.sin(TAU * v / kf / st.fb + st.fpb);
+      for (let xx = W + 6; xx > cxT; xx -= 4) P.push(pt(xx, yE0 + j * pe + (st.i ? 2.2 : 1) * n(xx) * ss(cxT, cxT + 50, xx)));
+      ell(P, cxT, y0, cxT - x, y0 - yE0 - j * pe, -HP, -Math.PI);
+      if (st.i) {
+        for (let y = y0; y <= y1; y += 3) P.push(pt(x + pc * 2.3 * amp(y) * n(y), y));
+        const n0 = P.length; ell(P, cxB, y1, x - cxB, cr + j * pe, 0, HP);
+        for (let xx = cxB; xx >= -6; xx -= 4) P.push(pt(xx, y1 + cr + j * pe));
+        if (slack) for (let q = n0; q < P.length; q++) { const p = P[q]; p.y += slack * 3.5 * ss(0, 24, q - n0) * n(p.x * 1.4 + 90); }
+      } else {
+        for (let q = 0; q < 4; q++) { const loc = []; snagPts(loc, q, sy[q], 0, sz(q), ss4[q], R3); P.push(pt(x, sy[q])); for (const p of loc) { const g = pt(x - p.y, p.x); if (p.jump) g.jump = 1; P.push(g); } }
+        P.push(pt(x, h + 4));
+      }
+      return [st, P];
+    });
+    const bg = css(PAPER), grey = css(ROPE_PAPER), ink = css(DARK);
+    for (const [st, P] of paths) { if (!st.i) continue; path(c, P, p => p.y >= y0 && p.y <= y1); c.strokeStyle = bg; c.lineWidth = 2.6; c.stroke(); path(c, P); c.strokeStyle = grey; c.lineWidth = pe < 2 ? 0.75 : 1; c.stroke(); }
+    path(c, paths[0][1]); c.strokeStyle = bg; c.lineWidth = 6; c.stroke(); c.strokeStyle = RED; c.lineWidth = 2; c.stroke();
+    // the comb, held from the left, teeth pointing upstream
+    const yb = Math.round(cb) + 0.5, xa = X[0] - pc / 2;
+    c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(xa - 4, yb); c.lineTo(red + pc / 2 + 5, yb); c.stroke();
+    c.lineWidth = 7; c.beginPath(); c.moveTo(Math.max(5, xa - 26), yb); c.lineTo(xa - 8, yb); c.stroke();
+    c.lineWidth = 1.5; for (let r = 0; r <= 24; r++) { const x = xa + r * pc; c.beginPath(); c.moveTo(x, yb - 2); c.lineTo(x, yb - 11); c.stroke(); }
+    labels.forEach((li, j) => {
+      const gone = sz(j) < 0.5; li.classList.toggle('gone', gone);
+      const a = red + reach[j] + 6, y = Math.round(yc[j]) + 0.5;
+      if (!gone && lx - 6 - a > 3) { c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(a, y); c.lineTo(lx - 6, y); c.stroke(); }
+    });
+    if (!G.still) showStep(Math.min(3, k));
+  }
+  const pinT = () => G.still ? 0.55 : clamp((scrollY - G.pinY) / G.run);
+
+  // ---------- After the comb: the ribbon, the services' rules, the tie-off, and the one thread to the end ----------
+  // narrow screens: the one thread, down the right margin, under the address, down the left margin and into the mark
+  function paintThread() {
+    const T = [], m = G.xl / 2, xR = snap(G.W - m), xl = snap(m), x0 = G.redX, top = G.prB, yU = G.mailY, eL = G.mailL, eR = G.mailR, yB = G.baseY;
+    seg(T, x0, top - 2, x0, top + 6); cubic(T, [x0, top + 6], [x0, top + 78], [xR, top + 30], [xR, top + 124], 50);
+    seg(T, xR, top + 124, xR, yU - 96);
+    cubic(T, [xR, yU - 96], [xR, yU - 10], [Math.min(xR, eR + 40), yU], [eR, yU], 40);
+    seg(T, eR, yU, eL, yU); cubic(T, [eL, yU], [xl + 2, yU], [xl, yU + 4], [xl, yU + 30], 24);
+    seg(T, xl, yU + 30, xl, yB - 14); cubic(T, [xl, yB - 14], [xl, yB - 2], [xl + 4, yB], [G.markX, yB], 16);
+    for (const [Tt, col] of [[TS, RED], [TB, RED_INK], [TC, css(PAPER)]]) {
+      const c = Tt.ctx; c.clearRect(0, Tt.y0, G.W, Tt.y1 - Tt.y0); path(c, T); c.strokeStyle = col; c.lineWidth = 2; c.lineCap = 'round'; c.stroke();
+    }
+  }
+  function paintRest() {
+    if (!G.wide) return paintThread();
+    const bx = G.bx, rowsTop = G.svcTops, tie = G.tieY, top = G.prB;
+    let c = TS.ctx; c.clearRect(0, TS.y0, G.W, TS.y1 - TS.y0); c.lineCap = 'round';
+    c.strokeStyle = css(ROPE_PAPER); c.lineWidth = 1;
+    for (const st of S) {
+      if (!st.i) continue;
+      const j = st.row, x = bx(j), P = [];
+      const r = 23 - j;   // the left-most strands leave first, one per line of work
+      if (r < rowsTop.length) {
+        const yR = snap(rowsTop[r]);
+        seg(P, x, top, x, yR - 16); arc(P, x - 16, yR - 16, 16, 0, HP); seg(P, x - 16, yR, G.col2, yR);
+      } else seg(P, x, top, x, tie);
+      path(c, P); c.stroke();
+    }
+    // the bar where the rest are tied off, level with the record's closing rule
+    const xs = S.filter(s => s.i && 23 - s.row >= rowsTop.length).map(s => bx(s.row)).concat(bx(0));
+    c.fillStyle = css(DARK); c.fillRect(Math.min(...xs) - 4.5, tie - 1, Math.max(...xs) - Math.min(...xs) + 9, 2);
+    // the thread: down the right lane, under the address from right to left, down the left lane, and the mark
+    const T = [], x0 = bx(0), xR = snap(G.laneR), yU = G.mailY, eL = G.mailL, eR = G.mailR, yB = G.baseY, xl = snap(G.laneL);
+    seg(T, x0, top, x0, tie + 24); cubic(T, [x0, tie + 24], [x0, tie + 140], [xR, tie + 120], [xR, tie + 240], 40);
+    seg(T, xR, tie + 240, xR, yU - 280);
+    cubic(T, [xR, yU - 280], [xR, yU - 70], [eR + 150, yU], [eR, yU], 60);
+    seg(T, eR, yU, eL, yU);
+    cubic(T, [eL, yU], [eL - 80, yU], [xl, yU + 60], [xl, yU + 220], 50);
+    seg(T, xl, yU + 220, xl, yB - 30);
+    const r = 9, xm = Math.min(xl + 42, G.nameX - 24), cym = yB - 1.35 * r;
+    cubic(T, [xl, yB - 30], [xl, yB - 8], [xm - 1.2 * r - 14, yB], [xm - 1.2 * r, yB], 16);
+    cubic(T, [xm - 1.2 * r, yB], [xm + 0.2 * r, yB], [xm + r, cym + 0.9 * r], [xm + r, cym], 14); arc(T, xm, cym, r, 0, -Math.PI);
+    cubic(T, [xm - r, cym], [xm - r, cym + 0.9 * r], [xm - 0.2 * r, yB], [xm + 1.2 * r, yB], 14); seg(T, xm + 1.2 * r, yB, G.nameX - 8, yB);
+    for (const [Tt, col] of [[TS, RED], [TB, RED_INK], [TC, css(PAPER)]]) {
+      const cc = Tt.ctx; if (Tt !== TS) cc.clearRect(0, Tt.y0, G.W, Tt.y1 - Tt.y0);
+      cc.save(); cc.translate(-0.5, -0.5); path(cc, T); cc.strokeStyle = col; cc.lineWidth = 2; cc.lineCap = 'round'; cc.stroke(); cc.restore();
+    }
+  }
+
+  // ---------- Phone: the tangle sits under the headline, cropped by the right edge, and the bundle leaves through it ----------
+  function buildPhone() {
+    const W = G.W, kz = doc($('#kz')), rc = el => { const r = el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY]; };
+    const fs = parseFloat(getComputedStyle($('#h1')).fontSize);
+    const lines = $$('.ln').map(rc).map(r => [r[0], r[1] + fs * 0.12, r[2], r[3] - fs * 0.1]);
+    const fl = rc($('#fl')), yU = Math.round(fl[3] - fs * 0.04) + 0.5;
+    const gy = kz.b - 70, a = 0.12, n = [-Math.sin(a), Math.cos(a)];
+    const gates = S.map(st => { const d = (st.slot - 11.5) * 1.8; return { x: W + 40 + n[0] * d, y: gy + n[1] * d, a, d }; });
+    const zone = [W * 0.3, kz.y + 30, W - 16, kz.b - 50], zx = t => lerp(zone[0], zone[2], t), zy = t => lerp(zone[1], zone[3], t);
+    try {
+      G.phoneT = Tangle.makeTangle({ seed: 32, w: W, h: kz.b + 30, gates, top: kz.y, zone, edgePt: v => [W + 90, lerp(kz.y + 20, kz.b - 120, v)], under: { x0: fl[0] + fs * 0.02, x1: fl[2] + 4, y: yU },
+        redVia: [[Math.min(W - 60, fl[2] + 70), yU + 60], [zx(0.55), zy(0.35)], [W - 110, gy - 20]], redLoop: { R: 30, dir: -1 }, avoid: [...lines, rc($('#deck'))], shuffle: 0.55, front: 0.4, pLoop: 0.4, pSnarl: 0.4, pad: 14, gateR: 60 });
+    } catch (e) { G.phoneT = null; }
+  }
+
+  // ---------- Layout ----------
+  const nav = $('.nav'), mail = $('#mail'), secs = ['process', 'services', 'record', 'about', 'contact'].map(id => document.getElementById(id));
+  const links = secs.map(el => $(`.nav nav a[href="#${el.id}"]`)), form = $('#form'), nt = $('#nt');
+  let vh = innerHeight, curShown = -2, tops = [];
+  function fitMail() {
+    mail.style.fontSize = '';
+    if (!G.wide) return;
+    const want = G.col11 - G.col2 - 10, fs = parseFloat(getComputedStyle(mail).fontSize);
+    mail.style.fontSize = Math.min(190, Math.floor(fs * want / mail.getBoundingClientRect().width * 4) / 4) + 'px';
+  }
+  function layout() {
+    vh = innerHeight;
+    const g = $('.ft'), gr = doc(g), cs = getComputedStyle(g), pad = parseFloat(cs.paddingLeft), gut = parseFloat(cs.columnGap);
+    const xl = Math.round(gr.x + pad), xr = Math.round(gr.r - pad), colW = (xr - xl - 11 * gut) / 12;
+    Object.assign(G, { W: root.clientWidth, wide: wideMQ.matches, xl, xr, gut, colW, navH: nav.offsetHeight,
+      col2: Math.round(xl + colW + gut), col11: Math.round(xl + 11 * colW + 10 * gut), laneL: xl + colW / 2, laneR: xr - colW / 2 });
+    fitMail();
+    // the note under the drawing: inside the scene on wide screens, ahead of it on narrow ones, where the scene needs the height
+    const note = $('#exnote'), home = G.wide ? $('#pinin') : $('#prtop'); if (note.parentNode !== home) home.append(note);
+    if (!G.wide) $$('#snags li').forEach(li => { li.style.top = '0px'; });
+    root.classList.remove('still'); G.still = !G.wide && (reduce || $('#field').offsetHeight < 200); root.classList.toggle('still', G.still);
+    if (G.wide) $$('#snags li').forEach(li => { li.style.width = ''; });
+    { // the contact and the last row fill the screen; the spare height is shared out, so no band is empty
+      const fo = $('footer'), ct = $('#contact'), share = [[fo, 'paddingTop', 0.2], [ct, 'paddingTop', 0.25], [mail, 'marginTop', 0.3], [nt, 'marginTop', 0.25]];
+      share.forEach(([e, k]) => { e.style[k] = ''; });
+      if (G.wide && form.hidden) { const E = Math.max(0, innerHeight - ct.offsetHeight - fo.offsetHeight), v = share.map(([e, k]) => parseFloat(getComputedStyle(e)[k])); share.forEach(([e, k, f], j) => { e.style[k] = v[j] + E * f + 'px'; }); } }
+    const hero = doc($('#hero')), run = doc($('.run')), pinEl = $('#pin');
+    Object.assign(G, { heroB: hero.b, pinY: run.y, run: run.h - pinEl.offsetHeight, prB: doc($('#process')).b });
+    if (G.wide) { G.phoneT = null; buildHero(); } else buildPhone();
+    setupPin();
+    const [pr, sv, rc, ab, ct] = secs.map(doc), ft = doc($('footer'));
+    const mr = mail.getBoundingClientRect(), mfs = parseFloat(getComputedStyle(mail).fontSize);
+    Object.assign(G, { svcTops: $$('.svc').map(e => doc(e).y), tieY: Math.round(doc($('#ledger')).b) - 1, abY: ab.y, ctY: ct.y,
+      mailY: Math.round(mr.bottom + scrollY) - 6, mailL: Math.round(mr.left + scrollX - mfs * 0.06), mailR: Math.round(mr.right + scrollX) });
+    const nm = $('#ftname'), nfs = parseFloat(getComputedStyle(nm).fontSize), nr = doc(nm), mc = document.createElement('canvas').getContext('2d');
+    mc.font = `500 ${nfs}px ${getComputedStyle(nm).fontFamily}`; const met = mc.measureText('CDWK Labs');
+    G.baseY = Math.round(nr.y + (nr.h + met.fontBoundingBoxAscent - met.fontBoundingBoxDescent) / 2) + 0.5; G.nameX = nr.x;
+    if (!G.wide) { const mk = doc($('.ft-mark svg')); G.baseY = mk.y + mk.h * 19 / 24; G.markX = mk.x + mk.w / 64; G.mailY += 6; }
+    place(TA, 0, G.wide ? G.pinY : G.heroB + 40);
+    place(TS, G.prB, ab.y); place(TB, ab.y, ct.y); place(TC, ct.y, Math.max(ct.b, ft.b));
+    paintHero(); paintRest(); scene(pinT());
+    tops = secs.map(e => doc(e).y - G.navH);
+    onScroll();
+  }
+
+  function onScroll() {
+    const y = scrollY, n = y + G.navH;
+    root.classList.toggle('in-hero', n < G.heroB);
+    root.classList.toggle('is-paper', n >= G.heroB && n < G.abY);
+    root.classList.toggle('is-signal', n >= G.ctY);
+    let cur = -1; tops.forEach((t, i) => { if (y >= t - vh * 0.4) cur = i; });
+    if (cur !== curShown) { curShown = cur; links.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    if (!G.still && y > G.pinY - vh && y < G.pinY + G.run + vh) scene(pinT());
+  }
+
+  let queued = false;
+  const relayout = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; layout(); }); };
+  form.hidden = true;   // the form is a second way in: it opens in place when asked for
+  layout();
+  addEventListener('scroll', onScroll, { passive: true });
+  // phones resize the window each time the browser's bars slide away: nothing here depends on that, so only a new width counts
+  addEventListener('resize', () => { if (!G.wide && !wideMQ.matches && root.clientWidth === G.W) { vh = innerHeight; return; } relayout(); });
+  addEventListener('load', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe($('main'));
+
+  const menu = $('#menu'), openMenu = on => { nav.classList.toggle('open', on); menu.setAttribute('aria-expanded', String(on)); menu.textContent = on ? 'Close' : 'Menu'; };
+  menu.addEventListener('click', () => openMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { openMenu(false); menu.focus(); } });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) openMenu(false); });
+
+  nt.addEventListener('click', () => {
+    form.hidden = !form.hidden; nt.setAttribute('aria-expanded', String(!form.hidden));
+    nt.textContent = form.hidden ? 'Leave a note instead' : 'Close the note';
+    if (!form.hidden) $('#name').focus({ preventScroll: true });
+    relayout();
   });
+  // Sent through Formspree. Without JavaScript the form posts there directly.
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('.btn'), note = $('#note');
+    btn.disabled = true; btn.textContent = 'Sending…'; note.textContent = '';
+    let ok = false;
+    try { ok = (await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })).ok; } catch (err) {}
+    btn.disabled = false; btn.textContent = 'Send note';
+    if (ok) form.reset();
+    note.textContent = ok ? 'Sent. We reply within one business day.' : 'That did not send. Please try again, or email jared@cdwk.ca.';
+    relayout();
+  });
+})();
 </script>
 </body>
 </html>

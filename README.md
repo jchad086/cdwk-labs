@@ -33,22 +33,13 @@ This repo contains the source for [cdwk.ca](https://cdwk.ca) — a single-file s
 
 ### Design decisions
 
-- **Single file** — no build toolchain, no dependencies, no framework overhead. The entire site is one deployable `index.html`.
-- **Self-hosted fonts** — DM Serif Display and DM Sans loaded via Google Fonts for a distinctive typographic voice.
-- **CSS custom properties** — all design tokens (color, spacing, typography) managed via variables for easy theming.
-- **Vanilla JS only** — custom cursor, scroll-triggered reveal animations, grid line effects, and smooth scroll implemented without libraries.
-- **Contact form** — inquiry form with name, organization, email, sector, and project description fields. Currently wired to a success state; intended for integration with a form backend (e.g. Formspree or similar) to route inquiries directly to email.
-- **No analytics by default** — privacy-respecting out of the box.
-
-### Animations
-
-- Staggered hero reveal on page load (eyebrow → headline → subtext → CTAs)
-- Animated grid lines drawing across the hero background
-- Scroll-triggered fade-up on all sections using `IntersectionObserver`
-- Service card fill animation on hover
-- Process step line sweep on hover
-- Dual-ring custom cursor with lag effect
-- Frosted glass navbar on scroll
+- **Single file:** no build toolchain and no framework. The entire site is one deployable `index.html`.
+- **Type:** Bricolage Grotesque and Newsreader, loaded from Google Fonts.
+- **Vanilla JS and canvas:** a tangle of strands in the hero is combed straight in four passes as you scroll. One red thread runs the length of the page.
+- **Responsive:** phones and tablets get their own upright version of the comb. Visitors who prefer reduced motion get a still version on narrow screens.
+- **Works without JavaScript:** all content and the contact form remain available.
+- **Contact form:** sent through Formspree.
+- **No analytics:** privacy-respecting out of the box.
 
 ---
 
